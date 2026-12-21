@@ -1,0 +1,45 @@
+# Bal Solar Enerji
+
+> Villa, konut, işletme ve fabrikalar için güneş enerjisi sistemlerini projelendirip kuran Bursa merkezli mühendislik firması. Adres: Nilüferköy Mah. Nilüfer Cd. No:104, Osmangazi / Bursa. Telefon: +90 543 350 86 16. E-posta: info@balsolarenerji.com.
+
+## Hizmet bölgesi
+Bursa merkezli. Başta Bursa olmak üzere Marmara Bölgesi'nin tüm illeri: İstanbul, Kocaeli, Sakarya, Yalova, Bilecik, Balıkesir, Çanakkale, Tekirdağ, Edirne, Kırklareli.
+
+## Sertifikalar
+IQR International Certification tarafından belgelendirilmiştir (kapsam: villa, konut, apartman, ticari işletme ve sanayi tesislerine yönelik güneş enerjisi paneli kurulum hizmetleri):
+- ISO 9001:2015 Kalite Yönetim Sistemi (belge no QMS-018706): https://www.balsolarenerji.com/belgeler/iso-9001.pdf
+- ISO 14001:2015 Çevre Yönetim Sistemi (belge no EMS-018706): https://www.balsolarenerji.com/belgeler/iso-14001.pdf
+- ISO 45001:2018 İş Sağlığı ve Güvenliği Yönetim Sistemi (belge no OHSMS-005868): https://www.balsolarenerji.com/belgeler/iso-45001.pdf
+- ISO 10002:2018 Müşteri Memnuniyeti ve Şikâyet Yönetim Sistemi (belge no ISO-002853): https://www.balsolarenerji.com/belgeler/iso-10002.pdf
+
+## Sayfalar
+- [Hizmetlerimiz](https://www.balsolarenerji.com/neler-yapiyoruz.html): güneş paneli, akü depolama, ısı pompası, araç şarj, arıza tespiti, rüzgâr, karavan, yat enerji sistemleri
+- [Projeler](https://www.balsolarenerji.com/projeler.html): villa, konut, işletme ve arazi tipi güneş enerjisi projeleri
+- [Referanslar](https://www.balsolarenerji.com/referanslar.html): birlikte çalıştığımız kurum ve markalar
+- [On-grid güneş enerjisi projeleri](https://www.balsolarenerji.com/on-grid-gunes-enerjisi-projeleri.html): Şebekeye bağlı sistemde ürettiğiniz elektriği önce kendiniz kullanır, ihtiyaç fazlasını mahsuplaşma ile şebekeye verirsiniz.
+- [Hibrit güneş enerjisi projeleri](https://www.balsolarenerji.com/hibrit-gunes-enerjisi-projeleri.html): Hibrit sistem gündüz üretilen fazla elektriği aküde saklar; akşam saatlerinde ve elektrik kesintisinde binanızı beslemeye devam eder.
+- [Lityum akülü güneş enerjisi projeleri](https://www.balsolarenerji.com/lityum-akulu-gunes-enerjisi-projeleri.html): Lityum akülü sistemler enerjiyi depolayarak şebekenin olmadığı ya da yetmediği yerlerde elektriği kesintisiz sağlar.
+- [Hakkımızda](https://www.balsolarenerji.com/hakkimizda.html)
+- [SSS](https://www.balsolarenerji.com/sss.html)
+- [İletişim](https://www.balsolarenerji.com/iletisim.html)
+- [Güneş enerjisi hesaplama](https://www.balsolarenerji.com/gunes-enerjisi-hesaplama.html): aylık faturaya göre tahmini sistem gücü, panel sayısı ve tasarruf
+- [Blog](https://www.balsolarenerji.com/blog.html): güneş enerjisi, akü ve kurulum üzerine yazılar
+
+## Kullandığımız markalar
+Panel, inverter, batarya, kablo ve montaj ekipmanında: JA Solar, Legrand, EAE, STS, KSTAR, Sungrow, Growatt, Deye, BYD, TN Power, Trina Solar, Astronergy, LONGi, Havensis, Lexron, Mexxsun, Solinved, Isotec, GoodWe, Solis, Huawei, JinkoSolar, Siemens, ABB, Nexans, Prysmian, Dyness, Pylontech.
+
+## Other languages
+- [English](https://www.balsolarenerji.com/en/)
+- [Deutsch](https://www.balsolarenerji.com/de/)
+- [العربية (Arabic)](https://www.balsolarenerji.com/ar/)
+
+## الصفحات العربية (Arabic pages)
+- [الصفحة الرئيسية](https://www.balsolarenerji.com/ar/)
+- [خدماتنا](https://www.balsolarenerji.com/ar/services.html): الألواح الشمسية، تخزين الطاقة بالبطاريات، المضخات الحرارية، شحن السيارات الكهربائية، كشف الأعطال والإصلاح، طاقة الرياح، أنظمة الطاقة للكرفانات والقوارب
+- [مشاريعنا](https://www.balsolarenerji.com/ar/projects.html): مشاريع طاقة شمسية للفلل والمباني السكنية والمنشآت التجارية ومحطات أرضية
+- [عملاؤنا](https://www.balsolarenerji.com/ar/references.html)
+- [من نحن](https://www.balsolarenerji.com/ar/about.html)
+- [الأسئلة الشائعة](https://www.balsolarenerji.com/ar/faq.html)
+- [اتصل بنا](https://www.balsolarenerji.com/ar/contact.html)
+- [حاسبة الطاقة الشمسية](https://www.balsolarenerji.com/ar/solar-calculator.html): تقدير قدرة النظام وعدد الألواح والتوفير وفق الفاتورة الشهرية
+منطقة الخدمة: مقرّنا في بورصة، ونعمل في جميع ولايات منطقة مرمرة وفي مقدّمتها بورصة (إسطنبول، كوجايلي، صقاريا، يالوفا، بيله جك، باليكسير، جناق قلعة، تكيرداغ، أدرنة، قرقلاريلي).
