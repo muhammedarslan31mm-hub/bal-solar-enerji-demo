@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://bal-solar-enerji-demo.vercel.app/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ar_AR">
 <meta name="theme-color" content="#1976B5">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/ikon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="../img/ikon-192.png"><link rel="apple-touch-icon" href="../img/ikon-180.png">
-<link rel="preload" href="../fonts/noto-sans-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/site.css?v=230e7eeb">
+<link rel="preload" href="../fonts/noto-sans-arabic-arabic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../css/site.css?v=0811c9af">
 <script>document.documentElement.className+=' js'</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://www.balsolarenerji.com/ar/"}, {"@type": "ListItem", "position": 2, "name": "سياسة ملفات تعريف الارتباط", "item": "https://www.balsolarenerji.com/ar/cookies.html"}]}</script>
 </head>
@@ -79,6 +79,18 @@
   fr.addEventListener('load',function(){ayarla();try{if(window.ResizeObserver)new ResizeObserver(ayarla).observe(kok());}catch(x){}});
   window.addEventListener('resize',function(){clearTimeout(fr._z);fr._z=setTimeout(ayarla,150);});
  });
+})();
+(function(){
+ // 22.12: proje sayfası fotoğraf galerisi (proje/<id>.html)
+ var g=document.querySelector('.pdet .pdlg-g');if(!g)return;
+ var ana=g.querySelector('.pdlg-ana'),bs=[].slice.call(g.querySelectorAll('.pdlg-k button')),sira=0;if(bs.length<2)return;
+ function goster(i){sira=(i+bs.length)%bs.length;var b=bs[sira];ana.src=b.getAttribute('data-src');ana.alt=b.getAttribute('data-alt');bs.forEach(function(x,j){x.setAttribute('aria-current',j===sira)})}
+ bs.forEach(function(b,i){b.onclick=function(){goster(i)}});g.querySelector('.geri').onclick=function(){goster(sira-1)};g.querySelector('.ileri').onclick=function(){goster(sira+1)};
+ document.addEventListener('keydown',function(ev){if(/INPUT|TEXTAREA|SELECT/.test(ev.target.tagName))return;var d=ev.key==='ArrowLeft'?-1:ev.key==='ArrowRight'?1:0;if(d)goster(sira+d)});
+})();
+(function(){
+ // 22.12: eski projeler.html#<id> bağlantısı Türkçede proje sayfasına gider
+ if(document.getElementById('pdlg'))return;var h=location.hash.slice(1),li=h&&document.getElementById(h),a=li&&li.querySelector&&li.querySelector('a.detay-btn');if(a)location.replace(a.href);
 })();
 (function(){
  var dl=document.getElementById('pdlg');

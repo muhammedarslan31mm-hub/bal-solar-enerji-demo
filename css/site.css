@@ -326,6 +326,15 @@ body:has(#f-ges:checked) .galeri li:not([data-kat=ges]){display:none}
 .galeri figcaption{flex:1;display:flex;flex-direction:column}
 .detay-btn{margin-top:auto;padding:.7rem 0 0;align-self:flex-start;background:none;border:0;font:600 .95rem/1.2 var(--f-gov);color:var(--kirmizi);cursor:pointer;display:inline-flex;gap:.35em;align-items:center}
 .detay-btn small{color:var(--gri);font-weight:500}
+/* 22.12: Türkçe kartlar proje sayfasına gider; kartın tamamı tıklanır */
+.galeri li{position:relative}a.detay-btn{text-decoration:none}a.detay-btn::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.galeri .kart-oz{display:grid;gap:.15rem;margin-top:.5rem;font-size:.84rem;line-height:1.35}.galeri .kart-oz span{font-size:inherit;color:#3a4350}.kart-oz i{font-style:normal}
+.pdet-kutu{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:var(--r);overflow:hidden}
+.pdet .pdlg-g:not(:has(.pdlg-k)) .pdlg-ok{display:none}
+.pdet dl{display:grid;grid-template-columns:auto 1fr;gap:.45rem 1.2rem;margin:0 0 1.8rem}.pdet dt{color:var(--gri)}.pdet dd{margin:0;font-weight:600}
+.pdet .pdlg-y h2{font-size:clamp(1.25rem,2vw,1.5rem);margin:.6rem 0 1.1rem}
+.pdet-btn{display:flex;flex-wrap:wrap;gap:.6rem}
+.pdet-metin{max-width:72ch}.pdet-metin h3,.pdet-metin h4{margin:1.6rem 0 .6rem}.pdet-metin ul{padding-inline-start:1.2rem}.pdet-metin li{margin:.3rem 0}
 .detay-btn:hover{text-decoration:underline}
 .pdlg{border:0;padding:0;border-radius:var(--r);width:min(1100px,94vw);max-width:none;max-height:92vh;overflow:auto;background:var(--yuzey);color:inherit}
 .pdlg::backdrop{background:rgba(8,14,24,.78)}
