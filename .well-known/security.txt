@@ -1,0 +1,4 @@
+Contact: mailto:info@balsolarenerji.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: tr, en
+Canonical: https://www.balsolarenerji.com/.well-known/security.txt

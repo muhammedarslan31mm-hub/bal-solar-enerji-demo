@@ -204,6 +204,7 @@ section[aria-labelledby=h-villa]+section.acik{padding-top:0} /* 21.12: villa şe
 @media (max-width:900px){.form-alan{grid-template-columns:1fr}}
 form.lead{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:var(--yuzey);color:var(--murekkep);padding:clamp(1.4rem,3vw,2.2rem);border-radius:var(--r)}
 form.lead .tam{grid-column:1/-1}
+form.lead .gizli-alan{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* 22.12: telefonda form taşıyordu (uzun seçenekli select alanı genişletiyordu) */
 .lead{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lead label{min-width:0}.lead input:not([type=checkbox]),form.lead select,form.lead textarea{width:100%;min-width:0;box-sizing:border-box}
 form.lead label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}

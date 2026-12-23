@@ -25,6 +25,61 @@ IQR International Certification tarafından belgelendirilmiştir (kapsam: villa,
 - [Güneş enerjisi hesaplama](https://www.balsolarenerji.com/gunes-enerjisi-hesaplama.html): aylık faturaya göre tahmini sistem gücü, panel sayısı ve tasarruf
 - [Blog](https://www.balsolarenerji.com/blog.html): güneş enerjisi, akü ve kurulum üzerine yazılar
 
+## Blog yazıları
+<!--BLOG-->
+- [Marmara'da güneş paneli ne kadar üretir? İl il yıllık üretim rehberi](https://www.balsolarenerji.com/blog/marmarada-gunes-paneli-ne-kadar-uretir.html): Marmara'da 1 kWp güneş paneli yılda yaklaşık 1.320–1.570 kWh üretir. En yüksek Çanakkale, en düşük Kocaeli; Bursa 1.390 kWh. 11 il, ay ay üretim ve çatı yönü PVGIS verisiyle.
+- [Kışın güneş paneli ne kadar elektrik üretir? Bursa'da yaz ve kış farkı](https://www.balsolarenerji.com/blog/kisin-gunes-paneli-ne-kadar-uretir.html): Bursa'da güneş paneli aralıkta temmuzun yaklaşık üçte biri kadar elektrik üretir. Farkın nedenleri, ay ay rakamlar ve kış üretimini artıran kurulum kararları.
+- [Hangi güneş paneli iyi? A kalite (Tier 1) ekipman, sertifika, inverter, akü ve garanti rehberi](https://www.balsolarenerji.com/blog/hangi-gunes-paneli-iyi.html): İyi paneli marka değil; üreticinin ölçeği (Tier 1), IEC 61215 ve 61730 sertifikası, garanti ve kurulum belirler. Panel, inverter ve akü seçimi, teklifte bakılacak 12 madde.
+- [Güneş paneli başvurum ne aşamada? Çatı GES izin süreci adım adım](https://www.balsolarenerji.com/blog/gunes-paneli-basvurum-ne-asamada.html): Çatı GES başvurusu dağıtım şirketine yapılır; evrak, teknik değerlendirme, proje onayı, bağlantı anlaşması ve kabulden geçer. Aşamanızı, sürelerinizi ve belgeleri burada görün.
+- [Güneş enerjisi kendini kaç yılda öder? Kendi elektriğinizi üretmenin uzun vadeli hesabı](https://www.balsolarenerji.com/blog/gunes-enerjisi-kendini-kac-yilda-oder.html): Güneş enerjisinin kendini ödeme süresi, yatırım tutarının yıllık kazanca bölünmesiyle bulunur; tüketime, tarifeye, çatıya ve öz tüketime bağlıdır. Hesabı adım adım nasıl yaparsınız?
+- [Elektrikli araç aldım, evde şarj faturamı nasıl düşürürüm? Maliyet, şarj cihazı ve güneş](https://www.balsolarenerji.com/blog/elektrikli-arac-evde-sarj-faturasi.html): Elektrikli araç yılda 10.000 km'de yaklaşık 1.800 kWh ekler ve evi 3.000 kWh konut limitinin üstüne taşıyabilir. Gece şarjı, doğru cihaz ve güneşle faturayı nasıl düşürürsünüz?
+- [Elektrik faturam neden birden arttı? Tarife limiti, nedenleri ve çözüm yolları](https://www.balsolarenerji.com/blog/elektrik-faturam-neden-birden-artti.html): Faturanın birden artmasının en sık nedeni, yıllık tüketimin konut limitini (2027'de 3.000 kWh) aşıp son kaynak tarifesine geçmektir. Nedeni nasıl anlarsınız, faturayı nasıl düşürürsünüz?
+<!--/BLOG-->
+
+## Proje sayfaları
+<!--PROJE-->
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges.html)
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-2.html)
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-3.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges.html)
+- [Gümüştepe, villa GES](https://www.balsolarenerji.com/proje/gumustepe-villa-ges.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-2.html)
+- [Nilüfer, ahşap ev GES](https://www.balsolarenerji.com/proje/nilufer-ahsap-ev-ges.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-3.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-4.html)
+- [Kayapa, villa GES](https://www.balsolarenerji.com/proje/kayapa-villa-ges.html)
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges.html)
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-2.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-5.html)
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-6.html)
+- [Mustafakemalpaşa, villa GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-villa-ges.html)
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-3.html)
+- [Çay İnşaat](https://www.balsolarenerji.com/proje/cay-insaat.html)
+- [Durkim Kimya](https://www.balsolarenerji.com/proje/durkim-kimya.html)
+- [Güney Grup İnşaat](https://www.balsolarenerji.com/proje/guney-grup-insaat.html)
+- [İkiyıldız Tekstil](https://www.balsolarenerji.com/proje/ikiyildiz-tekstil.html)
+- [Kartopu İnşaat · Çalı Concept](https://www.balsolarenerji.com/proje/kartopu-insaat-cali-konsept.html)
+- [Kartopu İnşaat · KİM-1 Cadde Ofis](https://www.balsolarenerji.com/proje/kartopu-insaat-kim1-cadde-ofis.html)
+- [Kent İnşaat · Kent Suits](https://www.balsolarenerji.com/proje/kent-insaat-kent-suits.html)
+- [Konat İnşaat · Doğanköy](https://www.balsolarenerji.com/proje/konat-insaat-dogankoy.html)
+- [Merveşehir Halk Eğitim Merkezi](https://www.balsolarenerji.com/proje/mervesehir-hem.html)
+- [Mescioğlu İnşaat · Vivagarden](https://www.balsolarenerji.com/proje/mescioglu-insaat-vivagarden.html)
+- [Mescioğlu İnşaat · Koruline 1050 Konutlar](https://www.balsolarenerji.com/proje/mescioglu-insaat-koruline-1050.html)
+- [Okur Tekstil](https://www.balsolarenerji.com/proje/okur-tekstil.html)
+- [Omaç Pazarlama A.Ş.](https://www.balsolarenerji.com/proje/omac-pazarlama.html)
+- [Referans Yapı · Nova Balat](https://www.balsolarenerji.com/proje/referans-yapi-nova-balat.html)
+- [Sanabel İnşaat · Sanabel Evleri-6](https://www.balsolarenerji.com/proje/sanabel-evleri-6.html)
+- [Sane İnşaat · Bulvarpark 2](https://www.balsolarenerji.com/proje/sane-insaat-bulvarpark-2.html)
+- [Semur İnşaat · Nüans 16](https://www.balsolarenerji.com/proje/semur-insaat-nuans-16.html)
+- [Sözüneri Mimarlık & Kartopu İnşaat · Pera Villaları](https://www.balsolarenerji.com/proje/sozuneri-kartopu-pera.html)
+- [Büyükorhan güneş santrali](https://www.balsolarenerji.com/proje/buyukorhan-gunes-santrali.html)
+- [Nilüfer 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/nilufer-28-kwp-on-grid-ges.html)
+- [Nilüfer 15 kWe on-grid GES](https://www.balsolarenerji.com/proje/nilufer-15-kwe-on-grid-ges.html)
+- [Gemlik 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/gemlik-28-kwp-on-grid-ges.html)
+- [Kestel 141,7 kWp on-grid GES](https://www.balsolarenerji.com/proje/kestel-141-7-kwp-on-grid-ges.html)
+- [Mustafakemalpaşa 13 kWp on-grid GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-13-kwp-on-grid-ges.html)
+<!--/PROJE-->
+
 ## Kullandığımız markalar
 Panel, inverter, batarya, kablo ve montaj ekipmanında: JA Solar, Legrand, EAE, STS, KSTAR, Sungrow, Growatt, Deye, BYD, TN Power, Trina Solar, Astronergy, LONGi, Havensis, Lexron, Mexxsun, Solinved, Isotec, GoodWe, Solis, Huawei, JinkoSolar, Siemens, ABB, Nexans, Prysmian, Dyness, Pylontech.
 
