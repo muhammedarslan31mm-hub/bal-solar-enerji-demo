@@ -62,7 +62,7 @@ IQR International Certification tarafından belgelendirilmiştir (kapsam: villa,
 - [Kartopu İnşaat · KİM-1 Cadde Ofis](https://www.balsolarenerji.com/proje/kartopu-insaat-kim1-cadde-ofis.html)
 - [Kent İnşaat · Kent Suits](https://www.balsolarenerji.com/proje/kent-insaat-kent-suits.html)
 - [Konat İnşaat · Doğanköy](https://www.balsolarenerji.com/proje/konat-insaat-dogankoy.html)
-- [Merveşehir Halk Eğitim Merkezi](https://www.balsolarenerji.com/proje/mervesehir-hem.html)
+- [Merveşehir Halk Eğitim Merkezi](https://www.balsolarenerji.com/proje/mervesehir-halk-egitim-merkezi.html)
 - [Mescioğlu İnşaat · Vivagarden](https://www.balsolarenerji.com/proje/mescioglu-insaat-vivagarden.html)
 - [Mescioğlu İnşaat · Koruline 1050 Konutlar](https://www.balsolarenerji.com/proje/mescioglu-insaat-koruline-1050.html)
 - [Okur Tekstil](https://www.balsolarenerji.com/proje/okur-tekstil.html)
@@ -92,7 +92,7 @@ Panel, inverter, batarya, kablo ve montaj ekipmanında: JA Solar, Legrand, EAE, 
 - [الصفحة الرئيسية](https://www.balsolarenerji.com/ar/)
 - [خدماتنا](https://www.balsolarenerji.com/ar/services.html): الألواح الشمسية، تخزين الطاقة بالبطاريات، المضخات الحرارية، شحن السيارات الكهربائية، كشف الأعطال والإصلاح، طاقة الرياح، أنظمة الطاقة للكرفانات والقوارب
 - [مشاريعنا](https://www.balsolarenerji.com/ar/projects.html): مشاريع طاقة شمسية للفلل والمباني السكنية والمنشآت التجارية ومحطات أرضية
-- [عملاؤنا](https://www.balsolarenerji.com/ar/references.html)
+- [مؤسسات تعاونّا معها](https://www.balsolarenerji.com/ar/references.html)
 - [من نحن](https://www.balsolarenerji.com/ar/about.html)
 - [الأسئلة الشائعة](https://www.balsolarenerji.com/ar/faq.html)
 - [اتصل بنا](https://www.balsolarenerji.com/ar/contact.html)

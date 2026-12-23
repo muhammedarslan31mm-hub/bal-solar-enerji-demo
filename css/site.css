@@ -649,7 +649,7 @@ html[lang=ar] .ekip b,html[lang=ar] .kanallar b,html[lang=ar] .hs-olcu b{line-he
 [dir=rtl] .dilsec ul{right:auto;left:0}
 [dir=rtl] .kul-sec a{padding:.45rem .45rem .45rem 1.1rem}
 [dir=rtl] .pdlg-ok.geri{left:auto;right:.7rem}[dir=rtl] .pdlg-ok.ileri{right:auto;left:.7rem}
-[dir=rtl] .pdlg-y h2{margin:.6rem 0 1.1rem 2.6rem}[dir=rtl] .pdlg-x{right:auto;left:.9rem}
+[dir=rtl] .pdlg-y h2{margin:.6rem 0 1.1rem 2.6rem}[dir=rtl] .pdlg-x{right:auto;left:.9rem}[dir=rtl] .pdlg-y dd{unicode-bidi:plaintext;text-align:right}
 @media (max-width:820px){[dir=rtl] .pdlg-x{left:.7rem}[dir=rtl] .pdlg-y h2{margin-left:0}}
 [dir=rtl] .mesaj{right:auto;left:1.2rem}[dir=rtl] .wa-btn{margin-right:0;margin-left:3px}
 [dir=rtl] .mp-balon{border-radius:14px 14px 4px 14px}[dir=rtl] .mp-konu button{text-align:right}
