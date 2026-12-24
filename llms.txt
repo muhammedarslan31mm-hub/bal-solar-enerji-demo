@@ -38,46 +38,46 @@ IQR International Certification tarafından belgelendirilmiştir (kapsam: villa,
 
 ## Proje sayfaları
 <!--PROJE-->
-- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges.html)
-- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-2.html)
-- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-3.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges.html)
-- [Gümüştepe, villa GES](https://www.balsolarenerji.com/proje/gumustepe-villa-ges.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-2.html)
-- [Nilüfer, ahşap ev GES](https://www.balsolarenerji.com/proje/nilufer-ahsap-ev-ges.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-3.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-4.html)
-- [Kayapa, villa GES](https://www.balsolarenerji.com/proje/kayapa-villa-ges.html)
-- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges.html)
-- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-2.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-5.html)
-- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-6.html)
-- [Mustafakemalpaşa, villa GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-villa-ges.html)
-- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-3.html)
-- [Çay İnşaat](https://www.balsolarenerji.com/proje/cay-insaat.html)
-- [Durkim Kimya](https://www.balsolarenerji.com/proje/durkim-kimya.html)
-- [Güney Grup İnşaat](https://www.balsolarenerji.com/proje/guney-grup-insaat.html)
-- [İkiyıldız Tekstil](https://www.balsolarenerji.com/proje/ikiyildiz-tekstil.html)
-- [Kartopu İnşaat · Çalı Concept](https://www.balsolarenerji.com/proje/kartopu-insaat-cali-konsept.html)
-- [Kartopu İnşaat · KİM-1 Cadde Ofis](https://www.balsolarenerji.com/proje/kartopu-insaat-kim1-cadde-ofis.html)
-- [Kent İnşaat · Kent Suits](https://www.balsolarenerji.com/proje/kent-insaat-kent-suits.html)
-- [Konat İnşaat · Doğanköy](https://www.balsolarenerji.com/proje/konat-insaat-dogankoy.html)
-- [Merveşehir Halk Eğitim Merkezi](https://www.balsolarenerji.com/proje/mervesehir-halk-egitim-merkezi.html)
-- [Mescioğlu İnşaat · Vivagarden](https://www.balsolarenerji.com/proje/mescioglu-insaat-vivagarden.html)
-- [Mescioğlu İnşaat · Koruline 1050 Konutlar](https://www.balsolarenerji.com/proje/mescioglu-insaat-koruline-1050.html)
-- [Okur Tekstil](https://www.balsolarenerji.com/proje/okur-tekstil.html)
-- [Omaç Pazarlama A.Ş.](https://www.balsolarenerji.com/proje/omac-pazarlama.html)
-- [Referans Yapı · Nova Balat](https://www.balsolarenerji.com/proje/referans-yapi-nova-balat.html)
-- [Sanabel İnşaat · Sanabel Evleri-6](https://www.balsolarenerji.com/proje/sanabel-evleri-6.html)
-- [Sane İnşaat · Bulvarpark 2](https://www.balsolarenerji.com/proje/sane-insaat-bulvarpark-2.html)
-- [Semur İnşaat · Nüans 16](https://www.balsolarenerji.com/proje/semur-insaat-nuans-16.html)
-- [Sözüneri Mimarlık & Kartopu İnşaat · Pera Villaları](https://www.balsolarenerji.com/proje/sozuneri-kartopu-pera.html)
-- [Büyükorhan güneş santrali](https://www.balsolarenerji.com/proje/buyukorhan-gunes-santrali.html)
-- [Nilüfer 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/nilufer-28-kwp-on-grid-ges.html)
-- [Nilüfer 15 kWe on-grid GES](https://www.balsolarenerji.com/proje/nilufer-15-kwe-on-grid-ges.html)
-- [Gemlik 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/gemlik-28-kwp-on-grid-ges.html)
-- [Kestel 141,7 kWp on-grid GES](https://www.balsolarenerji.com/proje/kestel-141-7-kwp-on-grid-ges.html)
-- [Mustafakemalpaşa 13 kWp on-grid GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-13-kwp-on-grid-ges.html)
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges.html): On-grid GES
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-2.html): 23 kWp, Çatı GES
+- [Bademli, villa GES](https://www.balsolarenerji.com/proje/bademli-villa-ges-3.html): 10 kWp, Hibrit GES, 20 kWh akü
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges.html): 15 kWp, Hibrit GES, 20 kWh akü
+- [Gümüştepe, villa GES](https://www.balsolarenerji.com/proje/gumustepe-villa-ges.html): 18 kWp, Hibrit GES, 40 kWh akü
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-2.html): 22 kWp, On-grid GES
+- [Nilüfer, ahşap ev GES](https://www.balsolarenerji.com/proje/nilufer-ahsap-ev-ges.html): 10 kWp, Off-grid GES, 15 kWh akü
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-3.html): 10 kWp, Hibrit GES, 10 kWh akü
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-4.html): 10 kWp, Hibrit GES
+- [Kayapa, villa GES](https://www.balsolarenerji.com/proje/kayapa-villa-ges.html): 10 kWp, On-grid GES
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges.html): 10 kWp, Hibrit GES, 10 kWh akü
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-2.html): 12 kWp, On-grid GES
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-5.html): 18 kWp, Hibrit GES, 21 kWh akü
+- [Nilüferköy, villa GES](https://www.balsolarenerji.com/proje/niluferkoy-villa-ges-6.html): 15 kWp, Hibrit GES, 30 kWh akü
+- [Mustafakemalpaşa, villa GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-villa-ges.html): 12 kWp, Hibrit GES
+- [Mudanya, villa GES](https://www.balsolarenerji.com/proje/mudanya-villa-ges-3.html): Hibrit GES, 20 kWh akü
+- [Çay İnşaat](https://www.balsolarenerji.com/proje/cay-insaat.html): 20 kWp, Hibrit GES
+- [Durkim Kimya](https://www.balsolarenerji.com/proje/durkim-kimya.html): Depolamalı GES
+- [Güney Grup İnşaat](https://www.balsolarenerji.com/proje/guney-grup-insaat.html): 50 kW, On-grid GES
+- [İkiyıldız Tekstil](https://www.balsolarenerji.com/proje/ikiyildiz-tekstil.html): 150 kW, On-grid GES
+- [Kartopu İnşaat · Çalı Concept](https://www.balsolarenerji.com/proje/kartopu-insaat-cali-konsept.html): 37 kW, On-grid GES
+- [Kartopu İnşaat · KİM-1 Cadde Ofis](https://www.balsolarenerji.com/proje/kartopu-insaat-kim1-cadde-ofis.html): 25 kW, On-grid GES
+- [Kent İnşaat · Kent Suits](https://www.balsolarenerji.com/proje/kent-insaat-kent-suits.html): 127 kW, On-grid GES
+- [Konat İnşaat · Doğanköy](https://www.balsolarenerji.com/proje/konat-insaat-dogankoy.html): 15 kW, On-grid GES
+- [Merveşehir Halk Eğitim Merkezi](https://www.balsolarenerji.com/proje/mervesehir-halk-egitim-merkezi.html): 30 kW, On-grid GES
+- [Mescioğlu İnşaat · Vivagarden](https://www.balsolarenerji.com/proje/mescioglu-insaat-vivagarden.html): 150 kW, On-grid GES
+- [Mescioğlu İnşaat · Koruline 1050 Konutlar](https://www.balsolarenerji.com/proje/mescioglu-insaat-koruline-1050.html): 320 kW, On-grid GES
+- [Okur Tekstil](https://www.balsolarenerji.com/proje/okur-tekstil.html): 37 kW, Çatı GES
+- [Omaç Pazarlama A.Ş.](https://www.balsolarenerji.com/proje/omac-pazarlama.html): 22 kW, Depolamalı GES
+- [Referans Yapı · Nova Balat](https://www.balsolarenerji.com/proje/referans-yapi-nova-balat.html): 55 kW, On-grid GES
+- [Sanabel İnşaat · Sanabel Evleri-6](https://www.balsolarenerji.com/proje/sanabel-evleri-6.html): 37 kW, Çatı GES
+- [Sane İnşaat · Bulvarpark 2](https://www.balsolarenerji.com/proje/sane-insaat-bulvarpark-2.html): 15 kW, On-grid GES
+- [Semur İnşaat · Nüans 16](https://www.balsolarenerji.com/proje/semur-insaat-nuans-16.html): 55 kW, Hibrit GES
+- [Sözüneri Mimarlık & Kartopu İnşaat · Pera Villaları](https://www.balsolarenerji.com/proje/sozuneri-kartopu-pera.html): Çatı GES
+- [Büyükorhan güneş santrali](https://www.balsolarenerji.com/proje/buyukorhan-gunes-santrali.html): 25 kWp, On-grid GES
+- [Nilüfer 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/nilufer-28-kwp-on-grid-ges.html): 28 kWp, On-grid GES
+- [Nilüfer 15 kWe on-grid GES](https://www.balsolarenerji.com/proje/nilufer-15-kwe-on-grid-ges.html): On-grid GES
+- [Gemlik 28 kWp on-grid GES](https://www.balsolarenerji.com/proje/gemlik-28-kwp-on-grid-ges.html): 28 kWp, On-grid GES
+- [Kestel 141,7 kWp on-grid GES](https://www.balsolarenerji.com/proje/kestel-141-7-kwp-on-grid-ges.html): 141,7 kWp, On-grid GES
+- [Mustafakemalpaşa 13 kWp on-grid GES](https://www.balsolarenerji.com/proje/mustafakemalpasa-13-kwp-on-grid-ges.html): 13 kWp, On-grid GES
 <!--/PROJE-->
 
 ## Kullandığımız markalar

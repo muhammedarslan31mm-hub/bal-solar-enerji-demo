@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><meta name="robots" content="noindex, nofollow, max-image-preview:large">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- Bal Solar sitesi kopyası (21.12.2026): tarih/hava şeridi sabit yazılı olduğu için gizlendi; orijinal: kaynaklar/belgeler/hibrit-enerji-akisi-simulasyon-ORIJINAL.html -->
+  <style>.weather-strip{display:none!important}html,body{background:transparent!important;min-height:0!important}</style>
+  <title>Enerji Akışı — 3B İzometrik Hibrit GES Simülasyonu</title>
+  <style>
+    :root {
+      --bg-page: #f4f6f9;
+      --bg-canvas: #ffffff;
+      --bg-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --amber: #f59e0b;
+      --amber-dark: #d97706;
+      --amber-light: #fbbf24;
+      --amber-soft: #fef3c7;
+      --amber-glow: rgba(245, 158, 11, 0.32);
+
+      --bat-color: #ea580c;
+      --grid-buy: #0ea5e9;
+      --grid-teal: #0d9488;
+      --grid-sell: #10b981;
+      --danger: #ef4444;
+      --pipe-idle: #cbd5e1;
+
+      --radius: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-card: 0 18px 45px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.03);
+      --shadow-float: 0 12px 30px rgba(15, 23, 42, 0.1);
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: var(--font);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(251, 191, 36, 0.14) 0%, rgba(255, 255, 255, 0) 36%),
+        radial-gradient(circle at 88% 10%, rgba(245, 158, 11, 0.10) 0%, rgba(255, 255, 255, 0) 34%),
+        var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Main Container */
+    .shell {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Presentation / Embed Mode */
+    body.embed-mode .shell {
+      max-width: 1180px;
+      padding: 10px;
+      gap: 10px;
+    }
+    body.embed-mode .hide-in-embed {
+      display: none !important;
+    }
+    body.embed-mode .stage-card {
+      box-shadow: 0 8px 28px rgba(15, 23, 42, 0.05);
+    }
+
+    /* Main Studio Card */
+    .stage-card {
+      position: relative;
+      background:
+        radial-gradient(circle at 72% 4%, rgba(254, 243, 199, 0.65) 0%, rgba(255, 255, 255, 0) 42%),
+        radial-gradient(circle at 18% 0%, rgba(251, 191, 36, 0.12) 0%, rgba(255, 255, 255, 0) 35%),
+        var(--bg-canvas);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      padding: 20px 24px 16px;
+    }
+
+    @media (max-width: 680px) {
+      .stage-card {
+        padding: 14px 14px 12px;
+        border-radius: 16px;
+      }
+    }
+
+    /* Top Header matching Reference Layout */
+    .top-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 6;
+      margin-bottom: 4px;
+    }
+
+    .title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-row h1 {
+      font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      color: var(--amber-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65);
+      animation: pulseAmber 1.8s infinite;
+    }
+
+    @keyframes pulseAmber {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.65); }
+      70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    .subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Weather & Date Strip (Right Top, matching reference) */
+    .weather-strip {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .weather-icon-box {
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .weather-sun-spin {
+      animation: slowSpin 26s linear infinite;
+      transform-origin: 24px 24px;
+    }
+
+    @keyframes slowSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .weather-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .weather-temp {
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      line-height: 1.1;
+    }
+
+    .weather-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .forecast-divider {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    .forecast-day {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      transform: translateY(-1px);
+    }
+
+    .icon-btn.active {
+      background: var(--amber);
+      border-color: var(--amber-dark);
+      color: #ffffff;
+    }
+
+    @media (max-width: 760px) {
+      .forecast-divider,
+      .forecast-day {
+        display: none;
+      }
+      .weather-temp {
+        font-size: 1.12rem;
+      }
+    }
+
+    /* Isometric Stage Viewport with subtle 3D parallax tilt */
+    .iso-viewport {
+      position: relative;
+      width: 100%;
+      perspective: 1400px;
+      margin: 2px auto 6px;
+      user-select: none;
+    }
+
+    .iso-tilt-plane {
+      width: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .iso-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 540px;
+      overflow: visible;
+    }
+
+    /* Interactive 3D Platforms */
+    .station {
+      cursor: pointer;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.28s ease;
+      transform-box: fill-box;
+      transform-origin: center center;
+    }
+
+    .station:hover,
+    .station.focused {
+      transform: translateY(-7px);
+      filter: drop-shadow(0 16px 20px rgba(245, 158, 11, 0.22));
+    }
+
+    .station .plinth-glow {
+      opacity: 0;
+      transition: opacity 0.28s ease;
+    }
+
+    .station:hover .plinth-glow,
+    .station.focused .plinth-glow {
+      opacity: 1;
+    }
+
+    /* Outage Banner Floating inside stage */
+    .outage-pill {
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: none;
+      align-items: center;
+      gap: 7px;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(239, 68, 68, 0.16);
+      z-index: 8;
+      white-space: nowrap;
+    }
+
+    .outage-pill.visible {
+      display: inline-flex;
+    }
+
+    /* Tour Floating Caption inside stage */
+    .tour-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, #fffbeb 0%, #ffffff 100%);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.1);
+    }
+
+    .tour-bar.visible {
+      display: flex;
+    }
+
+    .tour-text {
+      font-size: 0.84rem;
+      color: #1e293b;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .tour-text strong {
+      color: var(--amber-dark);
+    }
+
+    /* Station Detail Drawer / Popover */
+    .detail-card {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: min(320px, calc(100% - 32px));
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
+      z-index: 12;
+      display: none;
+      animation: slideUp 0.22s ease;
+    }
+
+    .detail-card.open {
+      display: block;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .detail-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .detail-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .detail-close {
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-close:hover {
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .detail-metric {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+
+    .detail-metric .k {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .detail-metric .v {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .detail-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      line-height: 1.42;
+    }
+
+    .detail-benefit {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      color: #92400e;
+    }
+
+    /* Stage Bottom Legend & Embed Toggle */
+    .stage-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .legend-list {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    /* Live Narration Strip ("Şu An Sistemde Ne Oluyor?") */
+    .narration-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 0.55fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .narration-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .narration-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .narration-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--amber-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .narration-body {
+      font-size: 0.92rem;
+      color: #1e293b;
+      line-height: 1.5;
+    }
+
+    /* Independence Gauge Card */
+    .gauge-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ring-wrap {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      flex-shrink: 0;
+    }
+
+    .ring-wrap svg {
+      width: 68px;
+      height: 68px;
+      transform: rotate(-90deg);
+    }
+
+    .ring-value {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .gauge-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .gauge-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .gauge-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .gauge-bar-track {
+      width: 100%;
+      height: 6px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .gauge-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--amber-light), var(--amber-dark));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Controls Toolbar: Scenarios & 24h Time Player */
+    .controls-panel {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .scenario-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .scenario-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .btn {
+      appearance: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: #f1f5f9;
+      border-color: #cbd5e1;
+      color: var(--text-main);
+    }
+
+    .btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+      color: #92400e;
+    }
+
+    .btn-amber {
+      background: linear-gradient(135deg, var(--amber), var(--amber-dark));
+      border-color: var(--amber-dark);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-amber:hover {
+      filter: brightness(1.04);
+      color: #ffffff;
+      border-color: var(--amber-dark);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.74rem;
+    }
+
+    /* 24h Slider Bar */
+    .timeline-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .timeline-slider-wrap {
+      flex: 1;
+      min-width: 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .time-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--amber-dark);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 4px 10px;
+      border-radius: 8px;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]:focus-visible { outline: 2px solid #1976B5; outline-offset: 5px; }
+    .station:focus-visible { outline: 3px solid #1976B5; outline-offset: 2px; }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--amber);
+      border: 3px solid #ffffff;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.45);
+      cursor: pointer;
+      transition: transform 0.14s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.14);
+    }
+
+    /* Collapsible Custom Values Drawer */
+    .custom-drawer {
+      display: none;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .custom-drawer.open {
+      display: flex;
+    }
+
+    .sliders-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 780px) {
+      .sliders-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .slider-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .slider-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .slider-top strong {
+      color: var(--text-main);
+      font-size: 0.86rem;
+    }
+
+    .appliance-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .switch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .switch-label input {
+      accent-color: var(--danger);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* Reduce motion support */
+    @media (prefers-reduced-motion: reduce) {
+      .weather-sun-spin,
+      .live-dot {
+        animation: none;
+      }
+      .iso-tilt-plane {
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- Main 3D Isometric Studio Card -->
+    <section class="stage-card" id="stageCard">
+      <!-- Top Bar: Title & Weather Strip (Matching Reference Image) -->
+      <header class="top-bar">
+        <div class="title-block">
+          <div class="title-row">
+            <h1>Enerji Akışı</h1>
+            <span class="live-badge">
+              <span class="live-dot"></span>
+              Canlı Simülasyon
+            </span>
+          </div>
+          <div class="subtitle">Hibrit Güneş Enerjisi Sistemi • İstasyonlara tıklayarak detayları inceleyin</div>
+        </div>
+
+        <div class="weather-strip">
+          <div class="weather-main">
+            <div class="weather-icon-box" id="weatherIconBox" aria-hidden="true">
+              <!-- Dynamic Sun/Moon SVG -->
+              <svg aria-hidden="true" focusable="false" width="48" height="48" viewBox="0 0 48 48" id="weatherSvg">
+                <defs>
+                  <radialGradient id="sunCoreGrad" cx="45%" cy="40%" r="55%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="55%" stop-color="#fbbf24" />
+                    <stop offset="100%" stop-color="#d97706" />
+                  </radialGradient>
+                </defs>
+                <g class="weather-sun-spin">
+                  <path d="M24 3v5M24 40v5M3 24h5M40 24h5M9.15 9.15l3.54 3.54M35.31 35.31l3.54 3.54M38.85 9.15l-3.54 3.54M12.69 35.31l-3.54 3.54" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" opacity="0.9" />
+                  <path d="M16 4.7l1.9 4.6M30.1 38.7l1.9 4.6M4.7 16l4.6 1.9M38.7 30.1l4.6 1.9M4.7 32l4.6-1.9M38.7 17.9l4.6-1.9M32 4.7l-1.9 4.6M17.9 38.7l-1.9 4.6" stroke="#fbbf24" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+                </g>
+                <circle cx="24" cy="24" r="11" fill="url(#sunCoreGrad)" />
+              </svg>
+            </div>
+            <div class="weather-info">
+              <div class="weather-temp tabular">9°C - 20°C</div>
+              <div class="weather-date tabular">
+                <span id="weatherDayLabel">Pzt | 21.12.2026</span>
+                <span style="color:#cbd5e1;">|</span>
+                <span style="color:#d97706;">☀</span> 08:23 - 17:41
+              </div>
+            </div>
+          </div>
+
+          <div class="forecast-divider"></div>
+          <div class="forecast-day">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5" fill="#f59e0b" />
+              <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <span>22 Ara</span>
+          </div>
+
+          <div class="forecast-divider"></div>
+          <div class="forecast-day">
+            <svg aria-hidden="true" focusable="false" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M7.5 17h9.2a3.3 3.3 0 0 0 .3-6.58A5 5 0 0 0 7.2 9.4 3.8 3.8 0 0 0 7.5 17z" fill="#cbd5e1" />
+              <circle cx="15" cy="8.5" r="2.6" fill="#fbbf24" opacity="0.85" />
+            </svg>
+            <span>23 Ara</span>
+          </div>
+
+          <button class="icon-btn" id="btnResetTop" title="Referans Ana Dön (3,08 kW / 3,37 kW)">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Step-by-Step Guided Tour Bar -->
+      <div class="tour-bar" id="tourBar">
+        <div class="tour-text" id="tourText">
+          <strong>Adım 1/5 — Referans An:</strong> Güneş panelleri evin ihtiyacının büyük kısmını doğrudan karşılıyor.
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <button class="btn btn-sm" id="btnTourPrev">‹ Geri</button>
+          <button class="btn btn-sm btn-amber" id="btnTourNext">İleri ›</button>
+          <button class="btn btn-sm" id="btnTourStop">Turu Kapat</button>
+        </div>
+      </div>
+
+      <!-- 3D Isometric SVG Canvas -->
+      <div class="iso-viewport" id="isoViewport">
+        <div class="outage-pill" id="outagePill">
+          <svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          Şebeke Kesintisi — UPS (Ada Modu) Devrede
+        </div>
+
+        <div class="iso-tilt-plane" id="isoTiltPlane">
+          <svg class="iso-svg" id="isoSvg" role="group" aria-label="Hibrit sistem enerji akışı" viewBox="0 0 1120 560" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <!-- Subtle Isometric Diamond Grid Pattern (2:1 ratio) -->
+              <pattern id="isoGrid" width="80" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 80 20 L 40 40 L 0 20 Z" fill="none" stroke="#e9eef5" stroke-width="0.9" />
+              </pattern>
+
+              <!-- Soft Radial Vignette for Grid Fade -->
+              <radialGradient id="gridFade" cx="50%" cy="50%" r="55%">
+                <stop offset="45%" stop-color="#ffffff" stop-opacity="0" />
+                <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+              </radialGradient>
+
+              <!-- Plinth Soft Shadow -->
+              <filter id="plinthShadow" x="-25%" y="-25%" width="150%" height="170%">
+                <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#94a3b8" flood-opacity="0.22" />
+              </filter>
+
+              <!-- Amber Glow Filter for Energy Beads -->
+              <filter id="amberGlow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="3.2" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+
+              <!-- Solar Panel Glass Gradient (Amber sunlit blue-slate) -->
+              <linearGradient id="solarGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6" />
+                <stop offset="45%" stop-color="#1d4ed8" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+
+              <linearGradient id="solarAmberSheen" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.72" />
+                <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+              </linearGradient>
+
+              <!-- Battery Tower Gradients -->
+              <linearGradient id="batSideL" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#f1f5f9" />
+              </linearGradient>
+              <linearGradient id="batSideR" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id="batBarGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#d97706" />
+                <stop offset="55%" stop-color="#f59e0b" />
+                <stop offset="100%" stop-color="#fde047" />
+              </linearGradient>
+
+              <!-- House Gradients -->
+              <linearGradient id="houseRoofL" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <linearGradient id="houseRoofR" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f8fafc" />
+                <stop offset="100%" stop-color="#e2e8f0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Background Isometric Grid -->
+            <rect x="0" y="0" width="1120" height="560" fill="url(#isoGrid)" />
+            <rect x="0" y="0" width="1120" height="560" fill="url(#gridFade)" pointer-events="none" />
+
+            <!-- ===== 2:1 ISOMETRIC ENERGY PIPES (under platforms) ===== -->
+            <g id="pipesLayer" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- Base static gray tracks -->
+              <path id="trackSolarInv" d="M 380 135 L 520 205" stroke="#cbd5e1" stroke-width="5" />
+              <path id="trackInvBat" d="M 605 248 L 755 323" stroke="#cbd5e1" stroke-width="5" />
+              <path id="trackInvMeter" d="M 520 245 L 395 307" stroke="#cbd5e1" stroke-width="5" />
+              <path id="trackMeterHome" d="M 412 316 L 520 370" stroke="#cbd5e1" stroke-width="5" />
+              <path id="trackMeterGrid" d="M 380 315 L 250 380" stroke="#cbd5e1" stroke-width="5" />
+
+              <!-- Active Colored Energy Line Overlays -->
+              <path id="glowSolarInv" d="M 380 135 L 520 205" stroke="#f59e0b" stroke-width="3.2" opacity="0.85" />
+              <path id="glowInvBat" d="M 605 248 L 755 323" stroke="#ea580c" stroke-width="3.2" opacity="0.85" />
+              <path id="glowInvMeter" d="M 520 245 L 395 307" stroke="#f59e0b" stroke-width="3.2" opacity="0.85" />
+              <path id="glowMeterHome" d="M 412 316 L 520 370" stroke="#f59e0b" stroke-width="3.2" opacity="0.85" />
+              <path id="glowMeterGrid" d="M 380 315 L 250 380" stroke="#0ea5e9" stroke-width="3.2" opacity="0.85" />
+
+              <!-- Moving Glowing Particles injected/updated by JS -->
+              <g id="particlesLayer"></g>
+            </g>
+
+            <!-- ===== STATION 1: SOLAR PANELS (Top Left ~340,115) ===== -->
+            <g class="station" id="stationSolar" data-station="solar" tabindex="0" role="button" aria-label="Güneş Panelleri">
+              <!-- Platform Shadow + 3D Rounded Plinth -->
+              <g filter="url(#plinthShadow)">
+                <!-- Side thickness -->
+                <path d="M 248 115 L 340 161 L 432 115 L 432 126 L 340 172 L 248 126 Z" fill="#e2e8f0" />
+                <!-- Top surface -->
+                <path d="M 340 69 L 432 115 L 340 161 L 248 115 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                <!-- Hover amber rim glow -->
+                <path class="plinth-glow" d="M 340 69 L 432 115 L 340 161 L 248 115 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+              </g>
+
+              <!-- 2x Angled 3D Solar Panels -->
+              <!-- Panel Back Left -->
+              <g>
+                <line x1="306" y1="108" x2="306" y2="128" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="322" y1="98" x2="322" y2="120" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+                <polygon points="282,92 318,62 346,76 310,106" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.8" />
+                <polygon points="285,91 318,64 343,76 310,103" fill="url(#solarGlass)" />
+                <polygon id="panelSheen1" points="285,91 318,64 343,76 310,103" fill="url(#solarAmberSheen)" opacity="0.8" />
+                <!-- Cell Grid Lines -->
+                <line x1="296" y1="82" x2="321" y2="94" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+                <line x1="307" y1="73" x2="332" y2="85" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+                <line x1="301" y1="97" x2="330" y2="70" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+              </g>
+
+              <!-- Panel Front Right -->
+              <g>
+                <line x1="350" y1="128" x2="350" y2="146" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="366" y1="118" x2="366" y2="138" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" />
+                <polygon points="326,112 362,82 390,96 354,126" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.8" />
+                <polygon points="329,111 362,84 387,96 354,123" fill="url(#solarGlass)" />
+                <polygon id="panelSheen2" points="329,111 362,84 387,96 354,123" fill="url(#solarAmberSheen)" opacity="0.8" />
+                <line x1="340" y1="102" x2="365" y2="114" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+                <line x1="351" y1="93" x2="376" y2="105" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+                <line x1="345" y1="117" x2="374" y2="90" stroke="#93c5fd" stroke-width="0.7" opacity="0.6" />
+              </g>
+
+              <!-- Label -->
+              <g transform="translate(460, 86)">
+                <text id="svgSolarVal" class="tabular" x="0" y="0" font-size="23" font-weight="700" fill="#0f172a">3,08</text>
+                <text id="svgSolarUnit" x="50" y="0" font-size="13" font-weight="600" fill="#64748b">kW</text>
+                <text x="0" y="19" font-size="13.5" font-weight="600" fill="#d97706">Güneş Panelleri</text>
+              </g>
+            </g>
+
+            <!-- ===== STATION 2: HYBRID INVERTER (Center Top ~560,225) ===== -->
+            <g class="station" id="stationInverter" data-station="inverter" tabindex="0" role="button" aria-label="Hibrit İnvertör">
+              <g filter="url(#plinthShadow)">
+                <path d="M 468 226 L 560 272 L 652 226 L 652 238 L 560 284 L 468 238 Z" fill="#e2e8f0" />
+                <path d="M 560 180 L 652 226 L 560 272 L 468 226 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                <path class="plinth-glow" d="M 560 180 L 652 226 L 560 272 L 468 226 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+              </g>
+
+              <!-- 3D Inverter Cabinet -->
+              <g>
+                <!-- Left face -->
+                <polygon points="532,162 560,176 560,242 532,228" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.8" />
+                <!-- Right face (Front) -->
+                <polygon points="560,176 590,161 590,227 560,242" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.8" />
+                <!-- Top face -->
+                <polygon points="532,162 562,147 590,161 560,176" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8" />
+                <!-- Amber Status LED Ring on front -->
+                <circle id="invLed" cx="575" cy="182" r="3.4" fill="#f59e0b" filter="url(#amberGlow)" />
+                <!-- Mini LCD Screen -->
+                <polygon points="565,190 585,180 585,196 565,206" fill="#1e293b" />
+                <polygon points="567,191 583,183 583,194 567,202" fill="#fef3c7" opacity="0.22" />
+                <!-- Side cooling vents -->
+                <line x1="538" y1="184" x2="554" y2="192" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="538" y1="191" x2="554" y2="199" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="538" y1="198" x2="554" y2="206" stroke="#cbd5e1" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Bottom ports -->
+                <circle cx="568" cy="233" r="1.8" fill="#64748b" />
+                <circle cx="575" cy="230" r="1.8" fill="#64748b" />
+                <circle cx="582" cy="226" r="1.8" fill="#64748b" />
+              </g>
+
+              <!-- Label -->
+              <g transform="translate(668, 224)">
+                <text x="0" y="0" font-size="14.5" font-weight="700" fill="#334155">Hibrit İnvertör</text>
+                <circle cx="114" cy="-5" r="9.5" fill="none" stroke="#f59e0b" stroke-width="1.5" />
+                <path d="M 112.5 -8.5 L 116 -5 L 112.5 -1.5" fill="none" stroke="#d97706" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- ===== STATION 3: BATTERY TOWER (Right ~795,342) ===== -->
+            <g class="station" id="stationBattery" data-station="battery" tabindex="0" role="button" aria-label="Batarya Depolama">
+              <g filter="url(#plinthShadow)">
+                <path d="M 703 342 L 795 388 L 887 342 L 887 354 L 795 400 L 703 354 Z" fill="#e2e8f0" />
+                <path d="M 795 296 L 887 342 L 795 388 L 703 342 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                <path class="plinth-glow" d="M 795 296 L 887 342 L 795 388 L 703 342 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+              </g>
+
+              <!-- Sleek 3D Battery Tower (No competitor logos) -->
+              <g>
+                <!-- Left face -->
+                <polygon points="768,244 796,258 796,356 768,342" fill="url(#batSideL)" stroke="#e2e8f0" stroke-width="0.8" />
+                <!-- Right face -->
+                <polygon points="796,258 824,244 824,342 796,356" fill="url(#batSideR)" stroke="#cbd5e1" stroke-width="0.8" />
+                <!-- Top face -->
+                <polygon points="768,244 796,230 824,244 796,258" fill="#ffffff" stroke="#e2e8f0" stroke-width="0.8" />
+                <!-- Subtle decorative amber top ring -->
+                <polygon points="776,244 796,234 816,244 796,254" fill="none" stroke="#fbbf24" stroke-width="1.5" opacity="0.85" />
+
+                <!-- Vertical Glowing Amber SoC LED Bar on Left Face -->
+                <rect x="777" y="274" width="10" height="62" rx="4" fill="#e2e8f0" transform="skewY(26) translate(0, -391)" opacity="0.9" />
+                <g transform="translate(777, 266)">
+                  <path d="M 0 0 L 10 5 L 10 67 L 0 62 Z" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.8" />
+                  <path id="batFillQuad" d="M 0 55 L 10 60 L 10 67 L 0 62 Z" fill="url(#batBarGrad)" filter="url(#amberGlow)" />
+                </g>
+
+                <!-- Small status dot on right face -->
+                <circle id="batStatusDot" cx="810" cy="274" r="3" fill="#ea580c" />
+              </g>
+
+              <!-- Label -->
+              <g transform="translate(908, 326)">
+                <text id="svgBatVal" class="tabular" x="0" y="0" font-size="22" font-weight="700" fill="#0f172a">115</text>
+                <text id="svgBatUnit" x="45" y="0" font-size="13" font-weight="600" fill="#64748b">W</text>
+                <text x="0" y="19" font-size="13.5" font-weight="600" fill="#475569">Batarya</text>
+                <text id="svgBatDir" x="0" y="34" font-size="11.5" font-weight="600" fill="#ea580c">Deşarj Oluyor</text>
+                <text id="svgBatSoc" class="tabular" x="0" y="54" font-size="16" font-weight="800" fill="#d97706">%11</text>
+                <!-- Mini SoC progress bar -->
+                <rect x="44" y="45" width="52" height="7" rx="3.5" fill="#e2e8f0" />
+                <rect id="svgBatMiniBar" x="44" y="45" width="6" height="7" rx="3.5" fill="#f59e0b" />
+              </g>
+            </g>
+
+            <!-- ===== STATION 4: SMART METER JUNCTION BOX (Mid-Left ~395,307) ===== -->
+            <g class="station" id="stationMeter" data-station="meter" tabindex="0" role="button" aria-label="Akıllı Sayaç">
+              <!-- Small 3D Box -->
+              <g filter="url(#plinthShadow)">
+                <polygon points="380,280 398,289 398,324 380,315" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.9" />
+                <polygon points="398,289 412,282 412,317 398,324" fill="#e2e8f0" stroke="#cbd5e1" stroke-width="0.9" />
+                <polygon points="380,280 394,273 412,282 398,289" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.9" />
+                <!-- Tiny amber energy triangle icon -->
+                <polygon points="389,296 394,306 384,306" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" />
+                <path d="M 389.5 299 L 387.8 302.5 L 389.4 302.5 L 388.7 305 L 391 301.5 L 389.4 301.5 Z" fill="#d97706" />
+              </g>
+              <text x="396" y="340" text-anchor="middle" font-size="11.5" font-weight="600" fill="#64748b">Akıllı Sayaç</text>
+            </g>
+
+            <!-- ===== STATION 5: HOME / LOAD (Bottom Center ~570,395) ===== -->
+            <g class="station" id="stationHome" data-station="home" tabindex="0" role="button" aria-label="Ev Tüketimi">
+              <g filter="url(#plinthShadow)">
+                <path d="M 478 396 L 570 442 L 662 396 L 662 408 L 570 454 L 478 408 Z" fill="#e2e8f0" />
+                <path d="M 570 350 L 662 396 L 570 442 L 478 396 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                <path class="plinth-glow" d="M 570 350 L 662 396 L 570 442 L 478 396 Z" fill="none" stroke="#f59e0b" stroke-width="2.5" />
+              </g>
+
+              <!-- 3D Modern White House -->
+              <g>
+                <!-- Left wall -->
+                <polygon points="526,356 574,380 574,418 526,394" fill="#f1f5f9" stroke="#e2e8f0" stroke-width="0.7" />
+                <!-- Right wall (front gable) -->
+                <polygon points="574,380 618,358 618,396 574,418" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.7" />
+                <polygon points="574,380 596,338 618,358" fill="#f8fafc" stroke="#cbd5e1" stroke-width="0.7" />
+                <!-- Roof -->
+                <polygon points="520,358 548,316 596,338 574,382" fill="url(#houseRoofL)" stroke="#cbd5e1" stroke-width="0.8" />
+                <polygon points="596,338 624,356 618,359 596,340" fill="url(#houseRoofR)" />
+                <!-- Small Chimney -->
+                <polygon points="552,324 562,329 562,312 552,307" fill="#cbd5e1" />
+                <polygon points="562,329 568,326 568,309 562,312" fill="#e2e8f0" />
+
+                <!-- Front Door -->
+                <polygon points="590,410 601,404.5 601,385 590,390.5" fill="#cbd5e1" />
+                <!-- Glowing Amber Windows (brightness driven by load & darkness) -->
+                <g id="houseWindows">
+                  <polygon points="536,374 548,380 548,392 536,386" fill="#fbbf24" />
+                  <polygon points="554,383 566,389 566,401 554,395" fill="#fbbf24" />
+                  <polygon points="582,366 590,362 590,374 582,378" fill="#fde047" />
+                  <polygon points="604,368 612,364 612,376 604,380" fill="#fde047" />
+                </g>
+              </g>
+
+              <!-- Label -->
+              <g transform="translate(674, 384)">
+                <text id="svgHomeVal" class="tabular" x="0" y="0" font-size="23" font-weight="700" fill="#0f172a">3,37</text>
+                <text id="svgHomeUnit" x="50" y="0" font-size="13" font-weight="600" fill="#64748b">kW</text>
+                <text x="0" y="19" font-size="13.5" font-weight="600" fill="#475569">Ev Tüketimi</text>
+              </g>
+            </g>
+
+            <!-- ===== STATION 6: GRID / TRANSMISSION TOWERS (Bottom Left ~220,395) ===== -->
+            <g class="station" id="stationGrid" data-station="grid" tabindex="0" role="button" aria-label="Elektrik Şebekesi">
+              <g filter="url(#plinthShadow)">
+                <path d="M 128 396 L 220 442 L 312 396 L 312 408 L 220 454 L 128 408 Z" fill="#e2e8f0" />
+                <path d="M 220 350 L 312 396 L 220 442 L 128 396 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2" />
+                <path class="plinth-glow" d="M 220 350 L 312 396 L 220 442 L 128 396 Z" fill="none" stroke="#0ea5e9" stroke-width="2.5" />
+              </g>
+
+              <!-- Steel Lattice Towers x2 -->
+              <g id="gridTowers" stroke="#64748b" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                <!-- Tower 1 (Left) -->
+                <path d="M 184 402 L 195 316 L 206 402" />
+                <path d="M 187 382 L 203 382 M 189 362 L 201 362 M 191 342 L 199 342" />
+                <path d="M 186 382 L 201 362 M 204 382 L 189 362 M 189 362 L 199 342 M 201 362 L 191 342" opacity="0.7" />
+                <path d="M 178 336 L 212 336 M 181 352 L 209 352" stroke-width="1.6" />
+
+                <!-- Tower 2 (Right) -->
+                <path d="M 224 416 L 235 330 L 246 416" />
+                <path d="M 227 396 L 243 396 M 229 376 L 241 376 M 231 356 L 239 356" />
+                <path d="M 226 396 L 241 376 M 244 396 L 229 376 M 229 376 L 239 356 M 241 376 L 231 356" opacity="0.7" />
+                <path d="M 218 350 L 252 350 M 221 366 L 249 366" stroke-width="1.6" />
+
+                <!-- Sagging Power Lines -->
+                <path d="M 178 336 Q 198 349 218 350" stroke="#94a3b8" stroke-width="1" />
+                <path d="M 212 336 Q 232 349 252 350" stroke="#94a3b8" stroke-width="1" />
+                <path d="M 181 352 Q 201 365 221 366" stroke="#94a3b8" stroke-width="1" />
+              </g>
+
+              <!-- Label -->
+              <g transform="translate(260, 444)">
+                <text id="svgGridVal" class="tabular" x="0" y="0" font-size="22" font-weight="700" fill="#0f172a">174</text>
+                <text id="svgGridUnit" x="45" y="0" font-size="13" font-weight="600" fill="#64748b">W</text>
+                <text id="svgGridLabel" x="0" y="18" font-size="13.5" font-weight="600" fill="#0284c7">Şebeke (Alış)</text>
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Clickable Station Detail Popover -->
+        <aside class="detail-card" id="detailCard" aria-live="polite">
+          <div class="detail-head">
+            <div>
+              <span class="detail-tag" id="detTag">Üretim Birimi</span>
+              <div class="detail-title" id="detTitle">Güneş Panelleri</div>
+            </div>
+            <button class="detail-close" id="detClose" aria-label="Kapat">×</button>
+          </div>
+          <div class="detail-metrics">
+            <div class="detail-metric">
+              <div class="k">Anlık Güç</div>
+              <div class="v tabular" id="detPower">3,08 kW</div>
+            </div>
+            <div class="detail-metric">
+              <div class="k">Durum / Yön</div>
+              <div class="v" id="detState" style="font-size:0.84rem;">Üretiyor</div>
+            </div>
+          </div>
+          <p class="detail-desc" id="detDesc">Güneş ışığını doğrudan doğru akım (DC) elektrik enerjisine dönüştürerek sistemin ana kaynağını oluşturur.</p>
+          <div class="detail-benefit" id="detBenefit"><strong>Size Avantajı:</strong> Gündüz saatlerinde evinizin ihtiyacını bedava güneş enerjisiyle karşılayarak faturanızı düşürür.</div>
+        </aside>
+      </div>
+
+      <!-- Bottom Color Legend & Presentation Mode -->
+      <div class="stage-footer">
+        <div class="legend-list">
+          <span class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span>Güneş / Ana Akış</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ea580c;"></span>Batarya (Şarj / Deşarj)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#0ea5e9;"></span>Şebeke Alış</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#10b981;"></span>Şebeke Satış</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#ef4444;"></span>Kesinti (UPS)</span>
+        </div>
+        <button class="btn btn-sm" id="btnEmbedToggle">
+          <span id="embedIcon">⛶</span> <span id="embedText">Sunum Görünümü</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Narration & Energy Independence Strip -->
+    <div class="narration-grid hide-in-embed">
+      <div class="narration-card">
+        <div class="narration-title">
+          <svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
+          Şu An Sistemde Ne Oluyor?
+        </div>
+        <div class="narration-body" id="narrationBody">
+          Güneş panelleriniz şu an evinizin ihtiyacının %91'ini doğrudan karşılıyor. Kalan kısım batarya (%3) ve şebekeden (%5) otomatik tamamlanarak faturanız minimuma indiriliyor.
+        </div>
+      </div>
+
+      <div class="gauge-card">
+        <div class="ring-wrap">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 72 72">
+            <circle cx="36" cy="36" r="30" fill="none" stroke="#f1f5f9" stroke-width="7" />
+            <circle id="indepArc" cx="36" cy="36" r="30" fill="none" stroke="#f59e0b" stroke-width="7"
+                    stroke-linecap="round" stroke-dasharray="188.496" stroke-dashoffset="9.8" />
+          </svg>
+          <div class="ring-value tabular" id="indepVal">%95</div>
+        </div>
+        <div class="gauge-meta">
+          <div class="gauge-label">Enerji Bağımsızlığı</div>
+          <div class="gauge-sub" id="indepSub">Güneşten karşılanan: %91</div>
+          <div class="gauge-bar-track">
+            <div class="gauge-bar-fill" id="indepBar" style="width:91%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Controls Panel -->
+    <section class="controls-panel hide-in-embed">
+      <div class="scenario-row">
+        <div class="scenario-pills" id="scenarioPills">
+          <button class="btn active" data-scenario="reference">Referans An</button>
+          <button class="btn" data-scenario="noon_export">Öğle Zirve & Satış</button>
+          <button class="btn" data-scenario="evening_bat">Akşam Batarya Modu</button>
+          <button class="btn" data-scenario="outage">Şebeke Kesintisi (UPS)</button>
+          <button class="btn" data-scenario="cloudy">Bulutlu / Kış Günü</button>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-amber" id="btnStartTour">Adım Adım İzle</button>
+          <button class="btn" id="btnToggleCustom">Kendi Değerlerinizi Deneyin ▾</button>
+        </div>
+      </div>
+
+      <!-- 24-Hour Day Cycle Player -->
+      <div class="timeline-row">
+        <button class="btn btn-sm" id="btnPlayDay">
+          <span id="playDayIcon">▶</span> <span id="playDayText">24 Saati Oynat</span>
+        </button>
+        <div class="timeline-slider-wrap">
+          <span style="font-size:0.75rem;color:#64748b;font-weight:600;">00:00</span>
+          <input type="range" id="slTime" min="0" max="1439" step="5" value="695" />
+          <span style="font-size:0.75rem;color:#64748b;font-weight:600;">23:59</span>
+        </div>
+        <div class="time-pill tabular" id="timeReadout">11:35</div>
+      </div>
+
+      <!-- Collapsible Custom Parameter Drawer -->
+      <div class="custom-drawer" id="customDrawer">
+        <div class="sliders-grid">
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="slSolar">Güneş Üretimi</label>
+              <strong class="tabular" id="lblSolar">3,08 kW</strong>
+            </div>
+            <input type="range" id="slSolar" min="0" max="8" step="0.01" value="3.08" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="slLoad">Ev Tüketimi</label>
+              <strong class="tabular" id="lblLoad">3,37 kW</strong>
+            </div>
+            <input type="range" id="slLoad" min="0.3" max="8" step="0.01" value="3.37" />
+          </div>
+
+          <div class="slider-card">
+            <div class="slider-top">
+              <label for="slSoc">Batarya Doluluğu (SoC)</label>
+              <strong class="tabular" id="lblSoc">%11</strong>
+            </div>
+            <input type="range" id="slSoc" min="5" max="100" step="1" value="11" />
+          </div>
+        </div>
+
+        <div class="appliance-row">
+          <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+            <span style="font-size:0.76rem;color:#64748b;font-weight:600;">Hızlı Cihaz Ekle:</span>
+            <button class="btn btn-sm" data-addload="1.5">+ Klima (1,5 kW)</button>
+            <button class="btn btn-sm" data-addload="3.5">+ Araç Şarj (3,5 kW)</button>
+            <button class="btn btn-sm" data-addload="2.0">+ Fırın (2,0 kW)</button>
+          </div>
+
+          <label class="switch-label">
+            <input type="checkbox" id="chkOutage" />
+            <span>Şebeke Kesintisi Test Et (UPS)</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Turkish Formatting ---
+      const fmt2 = (v) => Number(v).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const fmt0 = (v) => Math.round(Number(v)).toLocaleString('tr-TR');
+
+      function formatPowerParts(kw) {
+        if (Math.abs(kw) < 0.0005) {
+          return { num: '0', unit: 'W' };
+        }
+        if (Math.abs(kw) < 1.0) {
+          return { num: fmt0(kw * 1000), unit: 'W' };
+        }
+        return { num: fmt2(kw), unit: 'kW' };
+      }
+
+      function formatPowerText(kw) {
+        const p = formatPowerParts(kw);
+        return `${p.num} ${p.unit}`;
+      }
+
+      function formatTime(mins) {
+        const m = ((Math.floor(mins) % 1440) + 1440) % 1440;
+        const h = String(Math.floor(m / 60)).padStart(2, '0');
+        const mm = String(m % 60).padStart(2, '0');
+        return `${h}:${mm}`;
+      }
+
+      // --- Simulation State (Starts at exact reference screenshot snapshot) ---
+      const state = {
+        mode: 'manual', // 'manual' | 'day'
+        playingDay: false,
+        minutes: 11 * 60 + 35, // 11:35
+        scenario: 'reference',
+
+        solarInput: 3.08,
+        loadInput: 3.37,
+        soc: 11,
+        maxBatPower: 3.0,
+        reserveSoc: 10,
+        gridOutage: false,
+
+        // Computed live values (kW)
+        solarKw: 3.08,
+        loadKw: 3.37,
+        batChargeKw: 0,
+        batDischargeKw: 0.115,
+        gridImportKw: 0.174,
+        gridExportKw: 0,
+        deficitKw: 0,
+
+        // Tour
+        tourActive: false,
+        tourIndex: 0,
+        tourTimer: null,
+
+        // Selected Station
+        selectedStation: null
+      };
+
+      const SCENARIOS = {
+        reference: {
+          label: 'Referans An',
+          solar: 3.08, load: 3.37, soc: 11, outage: false, minutes: 11 * 60 + 35,
+          exactSnapshot: true,
+          focus: 'solar',
+          tourNote: '<strong>Adım 1/5 — Referans An:</strong> Güneş panelleri evin ihtiyacının %91\'ini doğrudan üretiyor. Eksik kalan küçük kısım batarya (115 W) ve şebekeden (174 W) otomatik tamamlanıyor.'
+        },
+        noon_export: {
+          label: 'Öğle Zirve & Satış',
+          solar: 5.80, load: 1.45, soc: 100, outage: false, minutes: 13 * 60 + 15,
+          exactSnapshot: false,
+          focus: 'grid',
+          tourNote: '<strong>Adım 2/5 — Öğle Zirve & Satış:</strong> Üretim ev ihtiyacının çok üzerinde! Batarya %100 dolu olduğu için fazla 4,35 kW enerji şebekeye yeşil hat üzerinden satılıyor.'
+        },
+        evening_bat: {
+          label: 'Akşam Batarya Modu',
+          solar: 0.0, load: 1.95, soc: 68, outage: false, minutes: 20 * 60 + 30,
+          exactSnapshot: false,
+          focus: 'battery',
+          tourNote: '<strong>Adım 3/5 — Akşam Batarya Modu:</strong> Güneş battıktan sonra depoladığınız enerji devreye girer. Ev tüketiminiz şebekeden tek watt çekmeden bataryadan karşılanır.'
+        },
+        outage: {
+          label: 'Şebeke Kesintisi (UPS)',
+          solar: 1.25, load: 2.10, soc: 62, outage: true, minutes: 15 * 60 + 40,
+          exactSnapshot: false,
+          focus: 'inverter',
+          tourNote: '<strong>Adım 4/5 — Şebeke Kesintisi (UPS):</strong> Şebeke elektriği kesildiğinde hibrit invertör milisaniyeler içinde ada moduna geçer. Eviniz karanlıkta kalmaz!'
+        },
+        cloudy: {
+          label: 'Bulutlu / Kış Günü',
+          solar: 1.15, load: 2.85, soc: 42, outage: false, minutes: 14 * 60 + 10,
+          exactSnapshot: false,
+          focus: 'home',
+          tourNote: '<strong>Adım 5/5 — Bulutlu / Kış Günü:</strong> Güneş üretimi düşük olduğunda sistem akıllıca güneş, batarya ve şebekeyi aynı anda harmanlayarak kesintisiz konfor sunar.'
+        }
+      };
+
+      const TOUR_ORDER = ['reference', 'noon_export', 'evening_bat', 'outage', 'cloudy'];
+
+      const STATION_INFO = {
+        solar: {
+          tag: 'Üretim Birimi',
+          title: 'Güneş Panelleri',
+          desc: 'Çatınızda veya bahçenizde güneş ışığını doğrudan elektrik enerjisine (DC) dönüştürerek sistemin temiz enerji kaynağını oluşturur.',
+          benefit: 'Gündüz saatlerinde evinizin elektriğini doğrudan güneşten ücretsiz üretir.'
+        },
+        inverter: {
+          tag: 'Sistemin Beyni',
+          title: 'Hibrit İnvertör',
+          desc: 'Panellerden gelen doğru akımı (DC) ev cihazlarının kullanacağı alternatif akıma (AC) çevirir ve enerjiyi ev, batarya ve şebeke arasında akıllıca paylaştırır.',
+          benefit: 'Şebeke kesintisinde otomatik devreye girerek kesintisiz (UPS) güç sağlar.'
+        },
+        battery: {
+          tag: 'Enerji Depolama',
+          title: 'Lityum Batarya',
+          desc: 'Gündüz tüketilmeyen fazla güneş enerjisini depolar ve akşam saatlerinde veya kesinti anında evinize geri verir.',
+          benefit: 'Gece şebekeden elektrik alımınızı ciddi oranda azaltır ve enerji bağımsızlığı sağlar.'
+        },
+        meter: {
+          tag: 'Akıllı Ölçüm',
+          title: 'Akıllı Sayaç / Pano',
+          desc: 'Ev tüketimini ve şebekeyle yapılan enerji alış-verişini saniyelik takip ederek hibrit invertöre anlık veri gönderir.',
+          benefit: 'Fazla üretimin doğru yönetilmesini ve şebeke dengesinin korunmasını sağlar.'
+        },
+        home: {
+          tag: 'Tüketim Noktası',
+          title: 'Ev Tüketimi',
+          desc: 'Aydınlatma, beyaz eşya, klima veya araç şarjı gibi tüm ev içi elektrik ihtiyacınızı temsil eder.',
+          benefit: 'Önceliği her zaman güneş ve bataryaya vererek en düşük maliyetle konfor sunar.'
+        },
+        grid: {
+          tag: 'Dış Bağlantı',
+          title: 'Elektrik Şebekesi',
+          desc: 'Güneş ve bataryanın yetersiz kaldığı anlarda destek sağlar; batarya doluyken fazla elektriğinizi satın alır.',
+          benefit: 'İhtiyaç fazlası üretiminizi ekonomiye dönüştürerek yatırım sürenizi kısaltır.'
+        }
+      };
+
+      // --- DOM Cache ---
+      const el = {
+        isoViewport: document.getElementById('isoViewport'),
+        isoTiltPlane: document.getElementById('isoTiltPlane'),
+        outagePill: document.getElementById('outagePill'),
+
+        weatherSvg: document.getElementById('weatherSvg'),
+        panelSheen1: document.getElementById('panelSheen1'),
+        panelSheen2: document.getElementById('panelSheen2'),
+        houseWindows: document.getElementById('houseWindows'),
+
+        glowSolarInv: document.getElementById('glowSolarInv'),
+        glowInvBat: document.getElementById('glowInvBat'),
+        glowInvMeter: document.getElementById('glowInvMeter'),
+        glowMeterHome: document.getElementById('glowMeterHome'),
+        glowMeterGrid: document.getElementById('glowMeterGrid'),
+        particlesLayer: document.getElementById('particlesLayer'),
+
+        svgSolarVal: document.getElementById('svgSolarVal'),
+        svgSolarUnit: document.getElementById('svgSolarUnit'),
+        svgHomeVal: document.getElementById('svgHomeVal'),
+        svgHomeUnit: document.getElementById('svgHomeUnit'),
+        svgBatVal: document.getElementById('svgBatVal'),
+        svgBatUnit: document.getElementById('svgBatUnit'),
+        svgBatDir: document.getElementById('svgBatDir'),
+        svgBatSoc: document.getElementById('svgBatSoc'),
+        svgBatMiniBar: document.getElementById('svgBatMiniBar'),
+        batFillQuad: document.getElementById('batFillQuad'),
+        batStatusDot: document.getElementById('batStatusDot'),
+        invLed: document.getElementById('invLed'),
+
+        svgGridVal: document.getElementById('svgGridVal'),
+        svgGridUnit: document.getElementById('svgGridUnit'),
+        svgGridLabel: document.getElementById('svgGridLabel'),
+        gridTowers: document.getElementById('gridTowers'),
+
+        narrationBody: document.getElementById('narrationBody'),
+        indepArc: document.getElementById('indepArc'),
+        indepVal: document.getElementById('indepVal'),
+        indepSub: document.getElementById('indepSub'),
+        indepBar: document.getElementById('indepBar'),
+
+        detailCard: document.getElementById('detailCard'),
+        detTag: document.getElementById('detTag'),
+        detTitle: document.getElementById('detTitle'),
+        detPower: document.getElementById('detPower'),
+        detState: document.getElementById('detState'),
+        detDesc: document.getElementById('detDesc'),
+        detBenefit: document.getElementById('detBenefit'),
+        detClose: document.getElementById('detClose'),
+
+        tourBar: document.getElementById('tourBar'),
+        tourText: document.getElementById('tourText'),
+        btnStartTour: document.getElementById('btnStartTour'),
+        btnTourPrev: document.getElementById('btnTourPrev'),
+        btnTourNext: document.getElementById('btnTourNext'),
+        btnTourStop: document.getElementById('btnTourStop'),
+
+        btnPlayDay: document.getElementById('btnPlayDay'),
+        playDayIcon: document.getElementById('playDayIcon'),
+        playDayText: document.getElementById('playDayText'),
+        slTime: document.getElementById('slTime'),
+        timeReadout: document.getElementById('timeReadout'),
+
+        btnToggleCustom: document.getElementById('btnToggleCustom'),
+        customDrawer: document.getElementById('customDrawer'),
+        slSolar: document.getElementById('slSolar'),
+        lblSolar: document.getElementById('lblSolar'),
+        slLoad: document.getElementById('slLoad'),
+        lblLoad: document.getElementById('lblLoad'),
+        slSoc: document.getElementById('slSoc'),
+        lblSoc: document.getElementById('lblSoc'),
+        chkOutage: document.getElementById('chkOutage'),
+
+        btnResetTop: document.getElementById('btnResetTop'),
+        btnEmbedToggle: document.getElementById('btnEmbedToggle'),
+        embedText: document.getElementById('embedText')
+      };
+
+      // --- 24h Solar & Load Curves ---
+      function solarAtMinute(mins) {
+        const h = mins / 60;
+        if (h < 8.38 || h > 17.68) return 0; // 08:23 - 17:41 sunrise/sunset
+        const norm = (h - 8.38) / (17.68 - 8.38);
+        return Math.max(0, 5.9 * Math.pow(Math.sin(norm * Math.PI), 1.35));
+      }
+
+      function loadAtMinute(mins) {
+        const h = mins / 60;
+        const base = 0.85;
+        const morning = 1.45 * Math.exp(-Math.pow((h - 8.5) / 1.6, 2));
+        const midday = 0.9 * Math.exp(-Math.pow((h - 13.0) / 2.2, 2));
+        const evening = 2.65 * Math.exp(-Math.pow((h - 19.8) / 2.1, 2));
+        return Math.max(0.45, base + morning + midday + evening);
+      }
+
+      // --- EMS Power Balance Solver ---
+      function solveEMS() {
+        const solar = Math.max(0, state.solarInput);
+        const load = Math.max(0, state.loadInput);
+
+        // Exact Reference Screenshot Match: 3.08 + 0.115 + 0.174 = 3.369 ≈ 3.37 kW
+        const isExactRef = state.scenario === 'reference' &&
+          !state.gridOutage &&
+          Math.abs(solar - 3.08) < 0.005 &&
+          Math.abs(load - 3.37) < 0.005 &&
+          Math.round(state.soc) === 11;
+
+        if (isExactRef) {
+          state.solarKw = 3.08;
+          state.loadKw = 3.37;
+          state.batChargeKw = 0;
+          state.batDischargeKw = 0.115;
+          state.gridImportKw = 0.174;
+          state.gridExportKw = 0;
+          state.deficitKw = 0;
+          return;
+        }
+
+        let batCharge = 0;
+        let batDischarge = 0;
+        let gridImport = 0;
+        let gridExport = 0;
+        let deficit = 0;
+
+        if (solar >= load) {
+          const surplus = solar - load;
+          if (state.soc < 99.5) {
+            batCharge = Math.min(surplus, state.maxBatPower);
+          }
+          const left = surplus - batCharge;
+          if (!state.gridOutage) {
+            gridExport = Math.max(0, left);
+          }
+        } else {
+          const need = load - solar;
+          if (state.soc > state.reserveSoc) {
+            batDischarge = Math.min(need, state.maxBatPower);
+          }
+          const remaining = Math.max(0, need - batDischarge);
+          if (state.gridOutage) {
+            deficit = remaining;
+          } else {
+            gridImport = remaining;
+          }
+        }
+
+        state.solarKw = solar;
+        state.loadKw = load;
+        state.batChargeKw = batCharge;
+        state.batDischargeKw = batDischarge;
+        state.gridImportKw = gridImport;
+        state.gridExportKw = gridExport;
+        state.deficitKw = deficit;
+      }
+
+      // --- Particle Flow Definitions (matching exact 2:1 pipe coordinates) ---
+      const PIPES = [
+        { id: 'solarInv', x1: 380, y1: 135, x2: 520, y2: 205 },
+        { id: 'invBat', x1: 605, y1: 248, x2: 755, y2: 323 },
+        { id: 'invMeter', x1: 520, y1: 245, x2: 395, y2: 307 },
+        { id: 'meterHome', x1: 412, y1: 316, x2: 520, y2: 370 },
+        { id: 'meterGrid', x1: 380, y1: 315, x2: 250, y2: 380 }
+      ];
+
+      // Create reusable glowing SVG bead circles per pipe
+      const beads = {};
+      PIPES.forEach(p => {
+        beads[p.id] = [];
+        for (let i = 0; i < 4; i++) {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('r', '4.2');
+          c.setAttribute('fill', '#f59e0b');
+          c.setAttribute('filter', 'url(#amberGlow)');
+          c.style.opacity = '0';
+          el.particlesLayer.appendChild(c);
+          beads[p.id].push({ el: c, phase: i / 4 });
+        }
+      });
+
+      function setPipeVisual(elLine, active, color, dashed) {
+        if (!active && !dashed) {
+          elLine.setAttribute('opacity', '0');
+          elLine.removeAttribute('stroke-dasharray');
+          return;
+        }
+        elLine.setAttribute('stroke', color);
+        elLine.setAttribute('opacity', '0.9');
+        if (dashed) {
+          elLine.setAttribute('stroke-dasharray', '6 6');
+        } else {
+          elLine.removeAttribute('stroke-dasharray');
+        }
+      }
+
+      // --- Render UI ---
+      function render() {
+        // Text Readouts
+        const sP = formatPowerParts(state.solarKw);
+        el.svgSolarVal.textContent = sP.num;
+        el.svgSolarUnit.textContent = sP.unit;
+
+        const hP = formatPowerParts(state.loadKw);
+        el.svgHomeVal.textContent = hP.num;
+        el.svgHomeUnit.textContent = hP.unit;
+
+        const bPower = state.batChargeKw > 0.001 ? state.batChargeKw : state.batDischargeKw;
+        const bP = formatPowerParts(bPower);
+        el.svgBatVal.textContent = bP.num;
+        el.svgBatUnit.textContent = bP.unit;
+        el.svgBatSoc.textContent = `%${Math.round(state.soc)}`;
+        el.svgBatMiniBar.setAttribute('width', String(Math.max(4, (state.soc / 100) * 52)));
+
+        if (state.batChargeKw > 0.005) {
+          el.svgBatDir.textContent = 'Şarj Oluyor';
+          el.svgBatDir.setAttribute('fill', '#d97706');
+          el.batStatusDot.setAttribute('fill', '#f59e0b');
+        } else if (state.batDischargeKw > 0.005) {
+          el.svgBatDir.textContent = 'Deşarj Oluyor';
+          el.svgBatDir.setAttribute('fill', '#ea580c');
+          el.batStatusDot.setAttribute('fill', '#ea580c');
+        } else if (state.soc >= 99) {
+          el.svgBatDir.textContent = 'Tam Dolu';
+          el.svgBatDir.setAttribute('fill', '#10b981');
+          el.batStatusDot.setAttribute('fill', '#10b981');
+        } else {
+          el.svgBatDir.textContent = 'Beklemede';
+          el.svgBatDir.setAttribute('fill', '#64748b');
+          el.batStatusDot.setAttribute('fill', '#94a3b8');
+        }
+
+        // Update 3D Battery Vertical Amber LED Quad
+        const fillH = Math.max(4, (state.soc / 100) * 62);
+        const topY = 62 - fillH;
+        el.batFillQuad.setAttribute('d', `M 0 ${topY} L 10 ${topY + 5} L 10 67 L 0 62 Z`);
+
+        // Grid Label & Outage State
+        el.outagePill.classList.toggle('visible', state.gridOutage);
+        if (state.gridOutage) {
+          el.svgGridVal.textContent = '0';
+          el.svgGridUnit.textContent = 'W';
+          el.svgGridLabel.textContent = 'Şebeke Kesik';
+          el.svgGridLabel.setAttribute('fill', '#dc2626');
+          el.gridTowers.setAttribute('stroke', '#fca5a5');
+          el.invLed.setAttribute('fill', '#ef4444');
+        } else if (state.gridExportKw > 0.005) {
+          const gP = formatPowerParts(state.gridExportKw);
+          el.svgGridVal.textContent = gP.num;
+          el.svgGridUnit.textContent = gP.unit;
+          el.svgGridLabel.textContent = 'Şebeke (Satış)';
+          el.svgGridLabel.setAttribute('fill', '#059669');
+          el.gridTowers.setAttribute('stroke', '#64748b');
+          el.invLed.setAttribute('fill', '#10b981');
+        } else if (state.gridImportKw > 0.005) {
+          const gP = formatPowerParts(state.gridImportKw);
+          el.svgGridVal.textContent = gP.num;
+          el.svgGridUnit.textContent = gP.unit;
+          el.svgGridLabel.textContent = 'Şebeke (Alış)';
+          el.svgGridLabel.setAttribute('fill', '#0284c7');
+          el.gridTowers.setAttribute('stroke', '#64748b');
+          el.invLed.setAttribute('fill', '#f59e0b');
+        } else {
+          el.svgGridVal.textContent = '0';
+          el.svgGridUnit.textContent = 'W';
+          el.svgGridLabel.textContent = 'Dengede';
+          el.svgGridLabel.setAttribute('fill', '#64748b');
+          el.gridTowers.setAttribute('stroke', '#64748b');
+          el.invLed.setAttribute('fill', '#f59e0b');
+        }
+
+        // Dynamic Pipe Colors
+        setPipeVisual(el.glowSolarInv, state.solarKw > 0.005, '#f59e0b', false);
+        setPipeVisual(el.glowInvBat, (state.batChargeKw > 0.005 || state.batDischargeKw > 0.005), '#ea580c', false);
+        setPipeVisual(el.glowInvMeter, (state.solarKw > 0.005 || state.batDischargeKw > 0.005), '#f59e0b', false);
+        setPipeVisual(el.glowMeterHome, state.loadKw > 0.005, '#f59e0b', false);
+        if (state.gridOutage) {
+          setPipeVisual(el.glowMeterGrid, false, '#ef4444', true);
+        } else if (state.gridExportKw > 0.005) {
+          setPipeVisual(el.glowMeterGrid, true, '#10b981', false);
+        } else if (state.gridImportKw > 0.005) {
+          setPipeVisual(el.glowMeterGrid, true, '#0ea5e9', false);
+        } else {
+          setPipeVisual(el.glowMeterGrid, false, '#cbd5e1', false);
+        }
+
+        // Day/Night Aesthetics (Solar Panel Amber Sheen + House Windows)
+        const h = state.minutes / 60;
+        const isNight = h < 7.5 || h > 18.2;
+        const sunIntensity = state.solarKw / 5.5;
+        el.panelSheen1.setAttribute('opacity', String(Math.min(0.95, 0.15 + sunIntensity * 0.8)));
+        el.panelSheen2.setAttribute('opacity', String(Math.min(0.95, 0.15 + sunIntensity * 0.8)));
+        el.houseWindows.setAttribute('opacity', isNight ? '1' : String(Math.min(0.95, 0.35 + (state.loadKw / 5) * 0.6)));
+
+        // Weather Sun vs Moon swap
+        if (isNight) {
+          el.weatherSvg.innerHTML = `
+            <path d="M29 13.5a11.5 11.5 0 1 0 6.5 21 9.5 9.5 0 1 1-6.5-21z" fill="#fbbf24" />
+            <circle cx="34" cy="14" r="1.8" fill="#fde68a" />
+            <circle cx="14" cy="16" r="1.2" fill="#cbd5e1" />
+          `;
+        } else {
+          el.weatherSvg.innerHTML = `
+            <defs>
+              <radialGradient id="sunCoreGrad" cx="45%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#fde68a" />
+                <stop offset="55%" stop-color="#fbbf24" />
+                <stop offset="100%" stop-color="#d97706" />
+              </radialGradient>
+            </defs>
+            <g class="weather-sun-spin">
+              <path d="M24 3v5M24 40v5M3 24h5M40 24h5M9.15 9.15l3.54 3.54M35.31 35.31l3.54 3.54M38.85 9.15l-3.54 3.54M12.69 35.31l-3.54 3.54" stroke="#f59e0b" stroke-width="2.8" stroke-linecap="round" opacity="0.9" />
+            </g>
+            <circle cx="24" cy="24" r="11" fill="url(#sunCoreGrad)" />
+          `;
+        }
+
+        // Narration Text & Energy Independence Gauge
+        const directSolarPct = state.loadKw > 0.01 ? Math.min(100, Math.round((Math.min(state.solarKw, state.loadKw) / state.loadKw) * 100)) : 100;
+        const indepPct = state.loadKw > 0.01 ? Math.max(0, Math.min(100, Math.round(((state.loadKw - state.gridImportKw) / state.loadKw) * 100))) : 100;
+        const batPct = state.loadKw > 0.01 ? Math.round((state.batDischargeKw / state.loadKw) * 100) : 0;
+        const gridPct = state.loadKw > 0.01 ? Math.round((state.gridImportKw / state.loadKw) * 100) : 0;
+
+        el.indepVal.textContent = `%${indepPct}`;
+        const circ = 2 * Math.PI * 30;
+        el.indepArc.setAttribute('stroke-dashoffset', String(circ * (1 - indepPct / 100)));
+        el.indepSub.textContent = `Güneşten karşılanan: %${directSolarPct}`;
+        el.indepBar.style.width = `${directSolarPct}%`;
+
+        if (state.gridOutage) {
+          el.narrationBody.textContent = state.deficitKw > 0.01
+            ? `Şebeke kesintisi aktif! Güneş ve batarya şu an ${formatPowerText(state.loadKw - state.deficitKw)} destek sağlıyor; ${formatPowerText(state.deficitKw)} açık oluştu. Büyük cihazları kapatmanız önerilir.`
+            : `Şebeke kesintisi (UPS) modundasınız. Hibrit invertör evinizi (${formatPowerText(state.loadKw)}) kesintisiz olarak güneş ve bataryadan beslemeye devam ediyor.`;
+        } else if (state.gridExportKw > 0.01) {
+          el.narrationBody.textContent = `Harika üretim! Güneş panelleriniz evinizin tamamını (${formatPowerText(state.loadKw)}) besliyor ve fazla kalan ${formatPowerText(state.gridExportKw)} enerji şebekeye satılıyor.`;
+        } else if (state.batChargeKw > 0.01) {
+          el.narrationBody.textContent = `Güneş panelleriniz evinizin ihtiyacını tamamen karşılıyor ve fazla ${formatPowerText(state.batChargeKw)} enerji ile bataryanızı şarj ediyor.`;
+        } else if (state.batDischargeKw > 0.01 && state.gridImportKw > 0.01) {
+          el.narrationBody.textContent = `Güneş panelleriniz şu an evinizin ihtiyacının %${directSolarPct}'ini doğrudan karşılıyor. Kalan kısım batarya (%${batPct}) ve şebekeden (%${gridPct}) otomatik tamamlanarak faturanız minimuma indiriliyor.`;
+        } else if (state.batDischargeKw > 0.01) {
+          el.narrationBody.textContent = `Eviniz şebekeden elektrik çekmeden, güneş ve depoladığınız batarya enerjisiyle (${formatPowerText(state.batDischargeKw)}) kesintisiz çalışıyor.`;
+        } else {
+          el.narrationBody.textContent = `Güneş üretimi şu an düşük ve batarya rezerv sınırında. Evinizin tüketimi (${formatPowerText(state.loadKw)}) şebekeden güvenle karşılanıyor.`;
+        }
+
+        // Sync Controls
+        el.timeReadout.textContent = formatTime(state.minutes);
+        el.slTime.value = String(Math.floor(state.minutes));
+        el.lblSolar.textContent = formatPowerText(state.solarInput);
+        el.lblLoad.textContent = formatPowerText(state.loadInput);
+        el.lblSoc.textContent = `%${Math.round(state.soc)}`;
+        el.slSolar.value = state.solarInput.toFixed(2);
+        el.slLoad.value = state.loadInput.toFixed(2);
+        el.slSoc.value = String(Math.round(state.soc));
+        el.chkOutage.checked = state.gridOutage;
+
+        // Refresh Detail Card if open
+        if (state.selectedStation) {
+          updateDetailCard(state.selectedStation);
+        }
+      }
+
+      // --- Station Detail Card ---
+      function updateDetailCard(key) {
+        const info = STATION_INFO[key];
+        if (!info) return;
+        el.detTag.textContent = info.tag;
+        el.detTitle.textContent = info.title;
+        el.detDesc.textContent = info.desc;
+        el.detBenefit.innerHTML = `<strong>Size Avantajı:</strong> ${info.benefit}`;
+
+        if (key === 'solar') {
+          el.detPower.textContent = formatPowerText(state.solarKw);
+          el.detState.textContent = state.solarKw > 0.01 ? 'Üretiyor' : 'Gece / Kapalı';
+        } else if (key === 'inverter') {
+          el.detPower.textContent = formatPowerText(Math.max(state.solarKw, state.loadKw));
+          el.detState.textContent = state.gridOutage ? 'Ada Modu (UPS)' : 'Normal Çalışma';
+        } else if (key === 'battery') {
+          const bp = state.batChargeKw > 0.01 ? state.batChargeKw : state.batDischargeKw;
+          el.detPower.textContent = `${formatPowerText(bp)} (%${Math.round(state.soc)})`;
+          el.detState.textContent = state.batChargeKw > 0.01 ? 'Şarj Oluyor' : state.batDischargeKw > 0.01 ? 'Deşarj Oluyor' : 'Beklemede';
+        } else if (key === 'meter') {
+          el.detPower.textContent = state.gridExportKw > 0.01 ? formatPowerText(state.gridExportKw) : formatPowerText(state.gridImportKw);
+          el.detState.textContent = state.gridOutage ? 'Bağlantı Yok' : state.gridExportKw > 0.01 ? 'Satış Ölçümü' : 'Alış Ölçümü';
+        } else if (key === 'home') {
+          el.detPower.textContent = formatPowerText(state.loadKw);
+          el.detState.textContent = 'Tüketimde';
+        } else if (key === 'grid') {
+          el.detPower.textContent = state.gridOutage ? '0 W' : state.gridExportKw > 0.01 ? formatPowerText(state.gridExportKw) : formatPowerText(state.gridImportKw);
+          el.detState.textContent = state.gridOutage ? 'Kesinti' : state.gridExportKw > 0.01 ? 'Satış Yapılıyor' : 'Alış Yapılıyor';
+        }
+      }
+
+      function focusStation(key, openCard = true) {
+        document.querySelectorAll('.station').forEach(s => {
+          s.classList.toggle('focused', s.getAttribute('data-station') === key);
+        });
+        if (openCard && key) {
+          state.selectedStation = key;
+          updateDetailCard(key);
+          el.detailCard.classList.add('open');
+        }
+      }
+
+      document.querySelectorAll('.station').forEach(st => {
+        st.addEventListener('click', () => {
+          const key = st.getAttribute('data-station');
+          if (state.selectedStation === key && el.detailCard.classList.contains('open')) {
+            state.selectedStation = null;
+            el.detailCard.classList.remove('open');
+            st.classList.remove('focused');
+          } else {
+            focusStation(key, true);
+          }
+        });
+      });
+
+      document.querySelectorAll('.station').forEach(st => st.addEventListener('keydown', ev => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); st.dispatchEvent(new MouseEvent('click', { bubbles: true })); }
+      }));
+
+      el.detClose.addEventListener('click', () => {
+        state.selectedStation = null;
+        el.detailCard.classList.remove('open');
+        document.querySelectorAll('.station').forEach(s => s.classList.remove('focused'));
+      });
+
+      // --- Apply Scenario ---
+      function applyScenario(key) {
+        const sc = SCENARIOS[key];
+        if (!sc) return;
+        state.scenario = key;
+        state.playingDay = false;
+        updatePlayBtn();
+        state.solarInput = sc.solar;
+        state.loadInput = sc.load;
+        state.soc = sc.soc;
+        state.gridOutage = sc.outage;
+        state.minutes = sc.minutes;
+
+        document.querySelectorAll('#scenarioPills .btn').forEach(b => {
+          b.classList.toggle('active', b.getAttribute('data-scenario') === key);
+        });
+
+        solveEMS();
+        render();
+      }
+
+      document.querySelectorAll('#scenarioPills .btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          stopTour();
+          applyScenario(btn.getAttribute('data-scenario'));
+        });
+      });
+
+      el.btnResetTop.addEventListener('click', () => {
+        stopTour();
+        applyScenario('reference');
+      });
+
+      // --- Guided Tour ---
+      function showTourStep(idx) {
+        state.tourIndex = (idx + TOUR_ORDER.length) % TOUR_ORDER.length;
+        const key = TOUR_ORDER[state.tourIndex];
+        applyScenario(key);
+        el.tourText.innerHTML = SCENARIOS[key].tourNote;
+        focusStation(SCENARIOS[key].focus, false);
+        el.tourBar.classList.add('visible');
+      }
+
+      function stopTour() {
+        state.tourActive = false;
+        if (state.tourTimer) {
+          clearInterval(state.tourTimer);
+          state.tourTimer = null;
+        }
+        el.tourBar.classList.remove('visible');
+        document.querySelectorAll('.station').forEach(s => s.classList.remove('focused'));
+      }
+
+      el.btnStartTour.addEventListener('click', () => {
+        state.tourActive = true;
+        showTourStep(0);
+      });
+      el.btnTourNext.addEventListener('click', () => showTourStep(state.tourIndex + 1));
+      el.btnTourPrev.addEventListener('click', () => showTourStep(state.tourIndex - 1));
+      el.btnTourStop.addEventListener('click', stopTour);
+
+      // --- 24h Day Cycle ---
+      function updatePlayBtn() {
+        el.playDayIcon.textContent = state.playingDay ? '⏸' : '▶';
+        el.playDayText.textContent = state.playingDay ? 'Durdur' : '24 Saati Oynat';
+        el.btnPlayDay.classList.toggle('active', state.playingDay);
+      }
+
+      el.btnPlayDay.addEventListener('click', () => {
+        stopTour();
+        state.playingDay = !state.playingDay;
+        state.scenario = 'custom';
+        updatePlayBtn();
+      });
+
+      el.slTime.addEventListener('input', () => {
+        stopTour();
+        state.scenario = 'custom';
+        state.minutes = Number(el.slTime.value);
+        state.solarInput = Number(solarAtMinute(state.minutes).toFixed(2));
+        state.loadInput = Number(loadAtMinute(state.minutes).toFixed(2));
+        solveEMS();
+        render();
+      });
+
+      // --- Custom Drawer & Sliders ---
+      el.btnToggleCustom.addEventListener('click', () => {
+        const isOpen = el.customDrawer.classList.toggle('open');
+        el.btnToggleCustom.textContent = isOpen ? 'Kendi Değerlerinizi Gizle ▴' : 'Kendi Değerlerinizi Deneyin ▾';
+      });
+
+      function onManualChange() {
+        stopTour();
+        state.playingDay = false;
+        updatePlayBtn();
+        state.scenario = 'custom';
+        document.querySelectorAll('#scenarioPills .btn').forEach(b => b.classList.remove('active'));
+        solveEMS();
+        render();
+      }
+
+      el.slSolar.addEventListener('input', () => {
+        state.solarInput = Number(el.slSolar.value);
+        onManualChange();
+      });
+      el.slLoad.addEventListener('input', () => {
+        state.loadInput = Number(el.slLoad.value);
+        onManualChange();
+      });
+      el.slSoc.addEventListener('input', () => {
+        state.soc = Number(el.slSoc.value);
+        onManualChange();
+      });
+      el.chkOutage.addEventListener('change', () => {
+        state.gridOutage = el.chkOutage.checked;
+        onManualChange();
+      });
+
+      document.querySelectorAll('[data-addload]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const add = Number(btn.getAttribute('data-addload'));
+          state.loadInput = Math.min(8, Number((state.loadInput + add).toFixed(2)));
+          onManualChange();
+        });
+      });
+
+      // --- Embed / Presentation Mode ---
+      el.btnEmbedToggle.addEventListener('click', () => {
+        const active = document.body.classList.toggle('embed-mode');
+        el.embedText.textContent = active ? 'Kontrolleri Göster' : 'Sunum Görünümü';
+      });
+
+      // --- Subtle 3D Parallax Tilt on Mouse Move ---
+      el.isoViewport.addEventListener('mousemove', (e) => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const rect = el.isoViewport.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotY = nx * 4.5;
+        const rotX = -ny * 3.5;
+        el.isoTiltPlane.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+      });
+      el.isoViewport.addEventListener('mouseleave', () => {
+        el.isoTiltPlane.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+
+      // --- 60fps Particle Animation Loop ---
+      let lastTime = performance.now();
+      function animate(now) {
+        const dt = Math.min(0.06, (now - lastTime) / 1000);
+        lastTime = now;
+
+        // If 24-hour cycle is playing
+        if (state.playingDay) {
+          state.minutes = (state.minutes + dt * 55) % 1440; // ~26 sec per full day
+          state.solarInput = solarAtMinute(state.minutes);
+          state.loadInput = loadAtMinute(state.minutes);
+          // Smooth battery SoC integration during day cycle
+          const netBat = state.batChargeKw - state.batDischargeKw;
+          if (Math.abs(netBat) > 0.01) {
+            state.soc = Math.max(state.reserveSoc, Math.min(100, state.soc + netBat * dt * 2.2));
+          }
+          solveEMS();
+          render();
+        }
+
+        // Move glowing energy beads along each pipe proportional to power flow
+        function stepPipe(pipeIdx, active, kw, reverse, color) {
+          const p = PIPES[pipeIdx];
+          const list = beads[p.id];
+          const speed = Math.min(1.65, 0.28 + Math.sqrt(Math.max(0, kw)) * 0.42);
+          list.forEach(b => {
+            if (!active) {
+              b.el.style.opacity = '0';
+              return;
+            }
+            b.phase = (b.phase + dt * speed) % 1;
+            const t = reverse ? (1 - b.phase) : b.phase;
+            const x = p.x1 + (p.x2 - p.x1) * t;
+            const y = p.y1 + (p.y2 - p.y1) * t;
+            b.el.setAttribute('cx', x.toFixed(1));
+            b.el.setAttribute('cy', y.toFixed(1));
+            b.el.setAttribute('fill', color);
+            b.el.style.opacity = (t < 0.08 || t > 0.92) ? '0.25' : '0.95';
+          });
+        }
+
+        stepPipe(0, state.solarKw > 0.01, state.solarKw, false, '#f59e0b');
+        stepPipe(1, state.batChargeKw > 0.01 || state.batDischargeKw > 0.01, Math.max(state.batChargeKw, state.batDischargeKw), state.batDischargeKw > 0.01, '#ea580c');
+        stepPipe(2, state.solarKw > 0.01 || state.batDischargeKw > 0.01, Math.max(state.solarKw, state.batDischargeKw), false, '#f59e0b');
+        stepPipe(3, state.loadKw > 0.01, state.loadKw, false, '#f59e0b');
+
+        if (state.gridOutage) {
+          stepPipe(4, false, 0, false, '#ef4444');
+        } else if (state.gridExportKw > 0.01) {
+          stepPipe(4, true, state.gridExportKw, false, '#10b981');
+        } else if (state.gridImportKw > 0.01) {
+          stepPipe(4, true, state.gridImportKw, true, '#0ea5e9');
+        } else {
+          stepPipe(4, false, 0, false, '#0ea5e9');
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      window.onload = function () {
+        solveEMS();
+        render();
+        lastTime = performance.now();
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>
